@@ -3,12 +3,10 @@
     'resources/js/app.js',
 ])
 
-<body>
-
 <main>
 
     <div class="intro-container">
-        <h1 class="title">Together for a healthier Ocean </h1>
+        <h1 class="title"> Together for a healthier Ocean </h1>
         <div class="intro-text-button">
             <p class="intro"> We're working to protect life, restore marine habitats and inspire lasting change</p>
             <a href="/" class="home-button-to-donate"> Donate </a>
@@ -48,7 +46,7 @@
         </div>
         <div class="who-are-we-image">
             <img
-                src="{{ asset('images/home-who-are-we.png') }}"
+                src="{{ asset('images / home - who - are - we . png') }}"
                 alt="Photo of bluecurrent that are cleaning the ocean">
         </div>
     </div>
@@ -56,7 +54,7 @@
     <div class="what-do-we-do">
         <div class="what-do-we-do-image">
             <img
-                src="{{ asset('images/home-what-we-do.png') }}"
+                src="{{ asset('images / home - what - we -do.png') }}"
                 alt="Trash that are removing from the water">
         </div>
 
@@ -107,23 +105,23 @@
                     conservation
                 </p>
                 <div class="links-to-partner-with-us">
-                    <a href="/" class="button-to-be-partner"> Partner with us</a>
-                    <a href="/" class="button-to-contact-us"> Contact us</a>
+                    <a href="/" class="button-to-be-partner"> Partner with us </a>
+                    <a href="/" class="button-to-contact-us"> Contact us </a>
                 </div>
             </div>
 
             <div class="join-the-crew">
-                <h3> Join the crew</h3>
-                <p> We are always looking for new bright people to join the mission. Be part of a driven group of
-                    experts.
+                <h3> Join the crew </h3>
+                <p> We are always looking for new bright people to join the mission . Be part of a driven group of
+                    experts .
                     Who see the “impossible” as temporary </p>
                 <div class="links-to-join-the-crew">
-                    <a href="/" class="button-to-join-the-crew"> See job openings</a>
+                    <a href="/" class="button-to-join-the-crew"> See job openings </a>
                 </div>
             </div>
         </div>
     </div>
 </main>
-</body>
+</body >
 
 
