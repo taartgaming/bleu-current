@@ -2,7 +2,7 @@
     'resources/css/app.css',
     'resources/js/app.js',
 ])
-
+<body>
 <main>
 
     <div class="intro-container">
@@ -122,6 +122,7 @@
         </div>
     </div>
 </main>
-</body >
+</body>
+
 
 
