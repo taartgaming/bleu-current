@@ -8,7 +8,8 @@
             <div class="flex items-center gap-6">
 
                 <!-- Logo -->
-                <a href="#" class="flex items-center">
+                <a href="{{ route('Home') }}" class="flex items-center">
+
                     <img src="{{ asset('images/blue-current-logo.png') }}"
 
                          alt="Blue Current"
@@ -19,7 +20,7 @@
                 <!-- Desktop Navigation -->
                 <div class="hidden sm:flex items-center space-x-3">
 
-                    <x-nav-link href="#" :active="false">
+                    <x-nav-link href="{{ route('Home') }}" :active="false">
 
                         {{ __('Home') }}
                     </x-nav-link>
