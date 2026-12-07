@@ -30,18 +30,18 @@
                         {{ __('Our Mission') }}
                     </x-nav-link>
 
-                    <x-nav-link href="#" :active="false">
-
-                        {{ __('Our Partners') }}
-                    </x-nav-link>
-
                     <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                         {{ __('Donate') }}
                     </x-nav-link>
 
                     <x-nav-link :href="route('partner.index')" :active="request()->routeIs('partner.index')">
-                        {{ __('Partner') }}
+                        {{ __('Become a Partner') }}
+                    </x-nav-link>
+
+                    <x-nav-link href="#" :active="false">
+
+                        {{ __('Our Partners') }}
                     </x-nav-link>
 
                 </div>
