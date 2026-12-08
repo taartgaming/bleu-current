@@ -67,7 +67,7 @@ section {
 /*    font-size: 0.8rem;*/
 /*}*/
 
-/* ---------- Section 1: Our mission (text left, image right) ---------- */
+/* ---------- Section 1: Who we are (text left, image right) ---------- */
 #ourMission {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -101,7 +101,7 @@ section {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
-/* ---------- Section 2: Why it matters (light blue band) ---------- */
+/* ---------- Section 2: What we do (light blue band) ---------- */
 #sec2 {
     background: var(--light-blue);
 }
@@ -144,6 +144,48 @@ section {
 .whyCard p {
     font-size: 1rem;
     color: var(--navy);
+}
+
+/* ---------- Extra text section: centered text, spaced blocks ---------- */
+#extra-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;                      /* space between the blocks */
+    padding-block: 72px;
+    text-align: center;
+}
+
+.extraBlock {
+    width: 100%;
+    max-width: 760px;
+}
+
+.extraBlock h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 16px;
+}
+
+.extraBlock p {
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+.extraBlock p + p {
+    margin-top: 16px;
+}
+
+.helpList {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1.05rem;
+    color: var(--text);
 }
 
 /* ---------- Section 3: the three pillars ---------- */
@@ -191,23 +233,23 @@ section {
     color: var(--navy);
 }
 
-/* ---------- Section 4: call to action ---------- */
+/* ---------- Section 4: call to action (scaled down) ---------- */
 #sec4 {
     background: var(--light-blue);
-    padding-block: 64px;
+    padding-block: 44px;
 }
 
 #joinUs h1 {
-    font-size: 2.6rem;
+    font-size: 1.8rem;
     font-weight: 800;
     color: var(--navy);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 #joinUs p {
-    font-size: 1.3rem;
+    font-size: 1rem;
     color: var(--navy);
-    margin-bottom: 28px;
+    margin-bottom: 20px;
 }
 
 #donateButton {
@@ -216,8 +258,8 @@ section {
     background: var(--cyan);
     color: var(--navy);
     font-weight: 700;
-    font-size: 1.2rem;
-    padding: 18px 40px;
+    font-size: 1rem;
+    padding: 12px 28px;
     border-radius: 999px;
     transition: transform 0.15s ease;
 }
@@ -248,7 +290,16 @@ section {
         padding: 28px;
     }
 
+    #extra-text {
+        gap: 48px;
+        padding-block: 48px;
+    }
+
+    .extraBlock h1 {
+        font-size: 1.6rem;
+    }
+
     #joinUs h1 {
-        font-size: 1.9rem;
+        font-size: 1.5rem;
     }
 }
