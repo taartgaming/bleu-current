@@ -5,3 +5,98 @@
 :root {
     --navy: #001f3f;
 }
+
+.contact_title {
+    color: #001B3A;
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 40px 0;
+    font-family: proxima-nova, sans-serif;
+}
+
+.contact_form {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px 45px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5vh;
+    font-family: proxima-nova, sans-serif;
+}
+
+
+.contact_form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+
+.contact_label {
+    color: #001B3A;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.contact_input {
+    padding: 12px 16px;
+    font-family: proxima-nova, sans-serif;
+    color: #001B3A;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+.contact_textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: proxima-nova, sans-serif;
+    color: #001B3A;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    min-height: 130px;
+}
+
+.contact_input:focus,
+.contact_textarea:focus {
+    border-color: #00E5FF;
+}
+
+.contact_error {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+
+.contact_save {
+    background-color: #001B3A;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: proxima-nova, sans-serif;
+    padding: 14px 24px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.contact_save:hover {
+    background-color: #072f5f;
+}
+
+
+.message_title {
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 80px 20px;
+}
+
+.message_text {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+}
