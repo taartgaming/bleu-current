@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\DonationController;
@@ -10,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
 
-    return view('donate');
+    return view('home');
 
 })->name('Home');
 
@@ -37,6 +36,10 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
+    Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
+
+//
 });
 
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
