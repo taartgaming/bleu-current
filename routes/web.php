@@ -43,6 +43,10 @@ Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index
 Route::post('/partner', [PartnerController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('partner.store');
+// Our Partners
+
+Route::get('/our-partners', [PartnerController::class, 'directory'])
+    ->name('partners.index');
 
 require __DIR__ . '/auth.php';
 

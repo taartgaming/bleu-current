@@ -1,47 +1,131 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
 
+<x-guest-layout>
+    <div class="auth-heading">
+        <h1>Welcome back.</h1>
+        <p>Log in to your Blue Current account.</p>
+    </div>
+
+    {{-- Session status --}}
+    @if (session('status'))
+        <div class="auth-status">
+            {{ session('status') }}
+        </div>
+    @endif
+
+    {{-- Login form --}}
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
+        {{-- Email --}}
+        <div class="auth-field">
+            <label for="email" class="auth-label">
+                Email address
             </label>
+
+            <input
+                id="email"
+                class="auth-input"
+                type="email"
+                name="email"
+                value="{{ old('email') }}"
+                required
+                autofocus
+                autocomplete="username"
+                placeholder="you@example.com"
+            >
+
+            @error('email')
+            <p class="auth-error">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        {{-- Password --}}
+        <div class="auth-field">
+            <label for="password" class="auth-label">
+                Password
+            </label>
+
+            <input
+                id="password"
+                class="auth-input"
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="Enter your password"
+            >
+
+            @error('password')
+            <p class="auth-error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        {{-- Remember me and forgot password --}}
+        <div class="flex items-center justify-between mb-5">
+            <label class="flex items-center gap-2 text-sm text-gray-600">
+                <input
+                    type="checkbox"
+                    name="remember"
+                    value="1"
+                    class="rounded border-gray-300 text-cyan-600 focus:ring-cyan-500"
+                >
+
+                Remember me
+            </label>
+
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <a
+                    href="{{ route('password.request') }}"
+                    class="auth-link text-sm"
+                >
+                    Forgot password?
                 </a>
             @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
         </div>
+
+        {{-- Cloudflare Turnstile --}}
+        <div class="auth-captcha">
+            <div
+                class="cf-turnstile"
+                data-sitekey="{{ config('services.turnstile.site_key') }}"
+                data-callback="turnstileSuccess"
+                data-error-callback="turnstileError"
+                data-expired-callback="turnstileExpired"
+            ></div>
+
+            <div
+                id="turnstile-error"
+                class="auth-captcha-error"
+                role="alert"
+                aria-live="polite"
+            ></div>
+
+            @error('cf-turnstile-response')
+            <div class="auth-captcha-error visible" role="alert">
+                {{ $message }}
+            </div>
+            @enderror
+        </div>
+
+        {{-- Submit --}}
+        <button type="submit" class="auth-button">
+            Log in
+        </button>
     </form>
+
+    {{-- Register link --}}
+    <p class="text-center text-sm text-gray-500 mt-7">
+        Don't have an account?
+
+        <a href="{{ route('register') }}" class="auth-link">
+            Create an account
+        </a>
+    </p>
+
+    {{-- Cloudflare script --}}
+    <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+    ></script>
 </x-guest-layout>
