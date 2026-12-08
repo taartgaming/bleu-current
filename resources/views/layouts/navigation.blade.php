@@ -1,3 +1,4 @@
+
 <nav x-data="{ open: false }" class="bg-white">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -7,7 +8,6 @@
             <!-- Logo + Navigation Links -->
             <div class="flex items-center gap-6">
 
-                <!-- Logo -->
                 <a href="{{ route('Home') }}" class="flex items-center">
                     <img src="{{ asset('images/blue-current-logo.png') }}"
                          alt="Blue Current"
@@ -48,13 +48,11 @@
                     {{ __('Help clean the ocean') }}
                 </a>
 
-                <a href="#"
-
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
-
-                    {{ __('Login') }}
-                </a>
-
+                @guest
+                    <a href="{{ route('login') }}"
+                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                        {{ __('Login') }}
+                    </a>
                 @endguest
 
                 @auth
@@ -134,12 +132,29 @@
                     </a>
                 </div>
 
-                <div class="px-4 py-2">
-                    <a href="#"
-                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
-                        {{ __('Login') }}
-                    </a>
-                </div>
+                @guest
+                    <div class="px-4 py-2">
+                        <a href="{{ route('login') }}"
+                           class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
+                            {{ __('Login') }}
+                        </a>
+                    </div>
+                @endguest
+
+                @auth
+                    <x-responsive-nav-link :href="route('profile.edit')">
+                        {{ __('Profile') }}
+                    </x-responsive-nav-link>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+
+                        <button type="submit"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                            {{ __('Logout') }}
+                        </button>
+                    </form>
+                @endauth
 
             </div>
         </div>
