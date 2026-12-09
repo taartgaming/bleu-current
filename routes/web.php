@@ -4,7 +4,6 @@ use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PartnerController;
-use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 // Homepage
@@ -29,9 +28,8 @@ Route::get('/donate', [DonationController::class, 'index'])->name('donations.ind
 Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
 
 // Profile routes
-Route::middleware('auth')->group(function () {
 
-    Route::get('/me', [UserProfileController::class, 'me'])->name('users.me');
+Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 
@@ -45,10 +43,6 @@ Route::middleware('auth')->group(function () {
 //
 });
 Route::post('/chat', ChatbotController::class)->name('chat.send');
-
-// Public user profile
-
-Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
 
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
 Route::post('/partner', [PartnerController::class, 'store'])
