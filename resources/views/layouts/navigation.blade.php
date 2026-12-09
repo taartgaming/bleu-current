@@ -1,4 +1,3 @@
-
 <nav x-data="{ open: false }" class="bg-white">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -9,13 +8,13 @@
             <div class="flex items-center gap-6">
 
                 <!-- Logo -->
-                <a href="#" class="flex items-center">
-                    <img src="{{ asset('images/blue-current-logo.png') }}"
+                {{--                <a href="#" class="flex items-center">--}}
+                {{--                    <img src="{{ asset('images/blue-current-logo.png') }}"--}}
 
-                         alt="Blue Current"
+                {{--                         alt="Blue Current"--}}
 
-                         class="h-12 w-auto">
-                </a>
+                {{--                         class="h-12 w-auto">--}}
+                {{--                </a>--}}
 
                 <!-- Desktop Navigation -->
                 <div class="hidden sm:flex items-center space-x-3">
@@ -35,10 +34,10 @@
                         {{ __('Rankings') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                    {{--                    <x-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">--}}
 
-                        {{ __('Donate') }}
-                    </x-nav-link>
+                    {{--                        {{ __('Donate') }}--}}
+                    {{--                    </x-nav-link>--}}
 
                 </div>
             </div>
@@ -79,7 +78,7 @@
 
                               stroke-width="2"
 
-                              d="M4 6h16M4 12h16M4 18h16" />
+                              d="M4 6h16M4 12h16M4 18h16"/>
 
                         <path :class="{'hidden': !open, 'inline-flex': open}"
 
@@ -91,7 +90,7 @@
 
                               stroke-width="2"
 
-                              d="M6 18L18 6M6 6l12 12" />
+                              d="M6 18L18 6M6 6l12 12"/>
                     </svg>
 
                 </button>
@@ -126,10 +125,10 @@
                     {{ __('Rankings') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                {{--                <x-responsive-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">--}}
 
-                    {{ __('Donate') }}
-                </x-responsive-nav-link>
+                {{--                    {{ __('Donate') }}--}}
+                {{--                </x-responsive-nav-link>--}}
 
                 <div class="px-4 py-2">
                     <a href="#"

@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\ContactMessage;
 use App\Models\Contact;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
+use App\Services\ContactMailer;
 
 class ContactControler
 {
@@ -17,7 +16,6 @@ class ContactControler
 
 
     public function store(Request $request)
-
     {
         $request->validate([
             'name' => 'required|string',
@@ -32,10 +30,10 @@ class ContactControler
         $contact->email = $request->input('email');
         $contact->subject = $request->input('subject');
         $contact->message = $request->input('message');
-
-
+        
         $contact->save();
-        Mail::to($contact->email)->send(new ContactMessage($contact));
+//        Mail::to($contact->email)->send(new ContactMessage($contact));
+        app(ContactMailer::class)->send($contact);
 
         return redirect()->route('contactMessage');
     }
