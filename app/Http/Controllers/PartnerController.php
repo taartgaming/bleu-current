@@ -10,16 +10,15 @@ class PartnerController extends Controller
 {
     private const GOAL = 1500000;
 
-    // Become a Partner page
     public function index()
     {
-        $raised = (int) Partner::confirmed()->sum('amount');
+        $raised = (int)Partner::confirmed()->sum('amount');
         $remaining = max(0, self::GOAL - $raised);
 
         return view('partner', [
             'goal' => self::GOAL,
             'raised' => $raised,
-            'percent' => min(100, (int) floor($raised / self::GOAL * 100)),
+            'percent' => min(100, (int)floor($raised / self::GOAL * 100)),
             'partnerCount' => Partner::confirmed()->count(),
             'goalShort' => $this->short(self::GOAL),
             'raisedShort' => $this->short($raised),
@@ -28,33 +27,22 @@ class PartnerController extends Controller
         ]);
     }
 
-    // Our Partners page
-    public function directory()
+    public function overview()
     {
         $partners = Partner::confirmed()
-            ->orderBy('company', 'asc')
-            ->get();
+            ->orderBy('company')
+            ->get(['company', 'industry', 'tagline']);
 
-        $raised = (int) Partner::confirmed()->sum('amount');
+        $raised = (int)Partner::confirmed()->sum('amount');
 
         return view('ourpartners', [
             'partners' => $partners,
             'raisedShort' => $this->short($raised),
             'goalShort' => $this->short(self::GOAL),
-            'percent' => min(
-                100,
-                (int) floor($raised / self::GOAL * 100)
-            ),
+            'percent' => min(100, (int)floor($raised / self::GOAL * 100)),
         ]);
     }
 
-    // Alternative overview method
-    public function overview()
-    {
-        return $this->directory();
-    }
-
-    // Store a new partner application
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -67,35 +55,31 @@ class PartnerController extends Controller
             'consent' => ['accepted'],
         ]);
 
+        // On errors, go back to the form itself instead of the top of the page.
         if ($validator->fails()) {
-            return redirect()
-                ->to(route('partner.index') . '#pledge')
+            return redirect()->to(route('partner.index') . '#pledge')
                 ->withErrors($validator)
                 ->withInput();
         }
 
         $validated = $validator->validated();
 
+        // Saved without confirmed_at: it only counts once the team confirms the donation.
         Partner::create([
             ...collect($validated)->except('consent')->all(),
             'consented_at' => now(),
-            'confirmed_at' => now(),
         ]);
 
-        return redirect()
-            ->route('partners.index')
-            ->with('status', 'Thank you for becoming a Blue Current partner!');
+        return redirect()->to(route('partner.index') . '#pledge')
+            ->with('status', 'Thanks for your pledge! We will contact you to confirm.');
     }
 
-    // Format amounts: 1,500,000 = $1.5M
+    // 1000000 -> "$1M", 100000 -> "$100K"
     private function short(int $amount): string
     {
         foreach ([1000000 => 'M', 1000 => 'K'] as $size => $suffix) {
             if ($amount >= $size) {
-                return '$' . rtrim(
-                        rtrim(number_format($amount / $size, 1), '0'),
-                        '.'
-                    ) . $suffix;
+                return '$' . rtrim(rtrim(number_format($amount / $size, 1), '0'), '.') . $suffix;
             }
         }
 

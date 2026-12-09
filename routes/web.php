@@ -48,7 +48,7 @@ Route::post('/partner', [PartnerController::class, 'store'])
     ->name('partner.store');
 // Our Partners
 
-Route::get('/our-partners', [PartnerController::class, 'directory'])
+Route::get('/our-partners', [PartnerController::class, 'overview'])
     ->name('partners.index');
 
 require __DIR__ . '/auth.php';
