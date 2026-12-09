@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PartnerController;
@@ -41,6 +42,7 @@ Route::middleware('auth')->group(function () {
 
 //
 });
+Route::post('/chat', ChatbotController::class)->name('chat.send');
 
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
 Route::post('/partner', [PartnerController::class, 'store'])
