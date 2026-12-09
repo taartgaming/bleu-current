@@ -1,4 +1,3 @@
-
 <nav x-data="{ open: false }" class="bg-white">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -8,9 +7,13 @@
             <!-- Logo + Navigation Links -->
             <div class="flex items-center gap-6">
 
+                <!-- Logo -->
                 <a href="{{ route('Home') }}" class="flex items-center">
+
                     <img src="{{ asset('images/blue-current-logo.png') }}"
+
                          alt="Blue Current"
+
                          class="h-12 w-auto">
                 </a>
 
@@ -22,10 +25,12 @@
                     </x-nav-link>
 
                     <x-nav-link :href="route('ourMission')" :active="request()->routeIs('ourMission')">
+
                         {{ __('Our Mission') }}
                     </x-nav-link>
 
                     <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
+
                         {{ __('Donate') }}
                     </x-nav-link>
 
@@ -53,6 +58,7 @@
                        class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                         {{ __('Login') }}
                     </a>
+
                 @endguest
 
                 @auth
@@ -76,21 +82,32 @@
             <!-- Hamburger -->
             <div class="sm:hidden flex items-center">
                 <button @click="open = ! open"
+
                         class="p-2 rounded-md text-gray-500 hover:bg-gray-100 transition">
 
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': !open}"
+
                               class="inline-flex"
+
                               stroke-linecap="round"
+
                               stroke-linejoin="round"
+
                               stroke-width="2"
+
                               d="M4 6h16M4 12h16M4 18h16"/>
 
                         <path :class="{'hidden': !open, 'inline-flex': open}"
+
                               class="hidden"
+
                               stroke-linecap="round"
+
                               stroke-linejoin="round"
+
                               stroke-width="2"
+
                               d="M6 18L18 6M6 6l12 12"/>
                     </svg>
 
@@ -118,7 +135,7 @@
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link :href="route('partner.index')" :active="request()->routeIs('partner.index')">
-                    {{ __('Partner') }}
+                    {{ __('Become a Partner') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link :href="route('partners.index')" :active="request()->routeIs('partners.index')">
@@ -165,3 +182,5 @@
     </div>
 
 </nav>
+
+
