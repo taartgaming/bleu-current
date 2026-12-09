@@ -39,8 +39,7 @@
                         {{ __('Become a Partner') }}
                     </x-nav-link>
 
-                    <x-nav-link href="#" :active="false">
-
+                    <x-nav-link :href="route('ourPartners')" :active="request()->routeIs('ourPartners')">
                         {{ __('Our Partners') }}
                     </x-nav-link>
 

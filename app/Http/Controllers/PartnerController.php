@@ -26,6 +26,22 @@ class PartnerController extends Controller
             'remainingShort' => $this->short($remaining),
         ]);
     }
+    
+    public function overview()
+    {
+        $partners = Partner::confirmed()
+            ->orderBy('company')
+            ->get(['company', 'industry', 'tagline']);
+
+        $raised = (int)Partner::confirmed()->sum('amount');
+
+        return view('ourPartners', [
+            'partners' => $partners,
+            'raisedShort' => $this->short($raised),
+            'goalShort' => $this->short(self::GOAL),
+            'percent' => min(100, (int)floor($raised / self::GOAL * 100)),
+        ]);
+    }
 
     public function store(Request $request)
     {
