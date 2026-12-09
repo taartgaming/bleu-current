@@ -312,3 +312,7 @@
 :root {
     --navy: #001f3f;
 }
+
+[x-cloak] {
+    display: none !important;
+}

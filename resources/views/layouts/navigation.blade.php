@@ -8,7 +8,8 @@
             <div class="flex items-center gap-6">
 
                 <!-- Logo -->
-                <a href="#" class="flex items-center">
+                <a href="{{ route('Home') }}" class="flex items-center">
+
                     <img src="{{ asset('images/blue-current-logo.png') }}"
 
                          alt="Blue Current"
@@ -19,8 +20,7 @@
                 <!-- Desktop Navigation -->
                 <div class="hidden sm:flex items-center space-x-3">
 
-                    <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
-
+                    <x-nav-link :href="route('Home')" :active="request()->routeIs('Home')">
                         {{ __('Home') }}
                     </x-nav-link>
 
@@ -29,18 +29,17 @@
                         {{ __('Our Mission') }}
                     </x-nav-link>
 
-                    <x-nav-link href="#" :active="false">
-
-                        {{ __('Our Partners') }}
-                    </x-nav-link>
-
                     <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                         {{ __('Donate') }}
                     </x-nav-link>
 
                     <x-nav-link :href="route('partner.index')" :active="request()->routeIs('partner.index')">
-                        {{ __('Partner') }}
+                        {{ __('Become a Partner') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('partners.index')" :active="request()->routeIs('partners.index')">
+                        {{ __('Our Partners') }}
                     </x-nav-link>
 
                 </div>
@@ -49,27 +48,24 @@
             <!-- Right Navigation Actions -->
             <div class="hidden sm:flex items-center space-x-4">
 
-                <a href="#"
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                <a href="{{ route('donations.index') }}"
+                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                     {{ __('Help clean the ocean') }}
                 </a>
 
                 @guest
-                    <a href="{{ route('register') }}"
-                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
-                        {{ __('Register') }}
-                    </a>
-
                     <a href="{{ route('login') }}"
-                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                         {{ __('Login') }}
                     </a>
 
                 @endguest
 
                 @auth
-                    <a href="{{ route('profile.edit') }}"
-                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                    <a href="{{ route('users.me') }}"
+                       class="inline-flex items-center gap-2 pl-1 pr-5 py-1 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                        <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}"
+                             class="w-8 h-8 rounded-full object-cover bg-white">
                         {{ __('Profile') }}
                     </a>
 
@@ -124,53 +120,60 @@
 
         <!-- Responsive Navigation Menu -->
         <div :class="{'block': open, 'hidden': !open}"
-
              class="hidden sm:hidden bg-white border-t border-gray-200">
 
             <div class="pt-3 pb-3 space-y-1">
 
-                <x-responsive-nav-link href="#" :active="false">
-
+                <x-responsive-nav-link :href="route('Home')" :active="request()->routeIs('Home')">
                     {{ __('Home') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link href="#" :active="false">
-
-                    {{ __('Mission') }}
-                </x-responsive-nav-link>
-
                 <x-responsive-nav-link :href="route('ourMission')" :active="request()->routeIs('ourMission')">
-
                     {{ __('Our Mission') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link href="#" :active="false">
-
-                    {{ __('Rankings') }}
-                </x-responsive-nav-link>
-
                 <x-responsive-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
-
                     {{ __('Donate') }}
                 </x-responsive-nav-link>
 
+                <x-responsive-nav-link :href="route('partner.index')" :active="request()->routeIs('partner.index')">
+                    {{ __('Become a Partner') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('partners.index')" :active="request()->routeIs('partners.index')">
+                    {{ __('Our Partners') }}
+                </x-responsive-nav-link>
+
                 <div class="px-4 py-2">
-                    <a href="#"
-
+                    <a href="{{ route('donations.index') }}"
                        class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
-
                         {{ __('Help clean the ocean') }}
                     </a>
                 </div>
 
-                <div class="px-4 py-2">
-                    <a href="#"
+                @guest
+                    <div class="px-4 py-2">
+                        <a href="{{ route('login') }}"
+                           class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
+                            {{ __('Login') }}
+                        </a>
+                    </div>
+                @endguest
 
-                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
+                @auth
+                    <x-responsive-nav-link :href="route('profile.edit')">
+                        {{ __('Profile') }}
+                    </x-responsive-nav-link>
 
-                        {{ __('Login') }}
-                    </a>
-                </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+
+                        <button type="submit"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                            {{ __('Logout') }}
+                        </button>
+                    </form>
+                @endauth
 
             </div>
         </div>
