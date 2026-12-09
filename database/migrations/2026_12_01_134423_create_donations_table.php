@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -14,12 +13,13 @@ return new class extends Migration
         Schema::disableForeignKeyConstraints();
 
         Schema::create('donations', function (Blueprint $table) {
-            $table->id()->foreign('users.id');
-            $table->bigInteger('user_id');
-            $table->dateTime('date');
+            $table->id();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->dateTime('date')->useCurrent();
             $table->integer('amount');
-            $table->bigInteger('type_id');
-            $table->foreign('type_id')->references('id')->on('types');
+            $table->string('frequency');
+            $table->foreignId('type_id')->nullable()->constrained('types')->nullOnDelete();
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();

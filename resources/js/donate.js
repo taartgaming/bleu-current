@@ -4,14 +4,12 @@ window.Alpine = Alpine;
 
 Alpine.start();
 
-const form = document.getElementById('donation-form');
 const amountInput = document.getElementById('donation-amount');
 const frequencySelect = document.getElementById('donation-frequency');
 const presetRadios = document.querySelectorAll('input[name="preset_amount"]');
 const impactDescription = document.getElementById('impact-description');
 const termsFrequency = document.getElementById('terms-frequency');
 const submitSummary = document.getElementById('submit-summary');
-const formFeedback = document.getElementById('form-feedback');
 
 const impactNotes = {
     '25': '€25 funds a crew for a day of collecting plastic waste from a vulnerable coastline.',
@@ -31,11 +29,9 @@ function syncFormUI(amountValue) {
     const cleanAmount = Math.max(1, Number(amountValue) || 0);
     const freq = frequencySelect.value;
 
-
     presetRadios.forEach((radio) => {
         radio.checked = Number(radio.value) === cleanAmount;
     });
-
 
     impactDescription.textContent = impactNotes[String(cleanAmount)]
         || `€${cleanAmount} can help fund collection, research, and responsible plastic processing.`;
@@ -46,7 +42,6 @@ function syncFormUI(amountValue) {
         : `€${cleanAmount} / ${frequencyLabels[freq]}`;
 }
 
-//makes the button color on select
 presetRadios.forEach((radio) => {
     radio.addEventListener('change', () => {
         if (radio.checked) {
@@ -56,16 +51,8 @@ presetRadios.forEach((radio) => {
     });
 });
 
-// Typing a custom amount updates the values
-amountInput.addEventListener('input', () => {
-    syncFormUI(amountInput.value);
-});
-
-
-frequencySelect.addEventListener('change', () => {
-    syncFormUI(amountInput.value);
-});
-
+amountInput.addEventListener('input', () => syncFormUI(amountInput.value));
+frequencySelect.addEventListener('change', () => syncFormUI(amountInput.value));
 
 document.querySelectorAll('[data-choose-amount]').forEach((link) => {
     link.addEventListener('click', () => {
@@ -73,14 +60,4 @@ document.querySelectorAll('[data-choose-amount]').forEach((link) => {
         amountInput.value = chosen;
         syncFormUI(chosen);
     });
-});
-
-
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const amount = amountInput.value;
-    const frequency = frequencySelect.options[frequencySelect.selectedIndex].text.toLowerCase();
-
-    formFeedback.textContent = `Thank you! Your €${amount} (${frequency}) donation is ready for checkout.`;
-    formFeedback.classList.remove('hidden');
 });

@@ -1,15 +1,15 @@
-
 <?php
 
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\ProfileController;
-
+use App\Http\Controllers\PartnerController;
 use Illuminate\Support\Facades\Route;
 
 // Homepage
 
 Route::get('/', function () {
 
-    return view('donate');
+    return view('home');
 
 })->name('Home');
 
@@ -23,11 +23,8 @@ Route::get('/ourMission', function () {
 
 // Donate
 
-Route::get('/donate', function () {
-
-    return view('donate');
-
-})->name('Donate');
+Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
+Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
 
 // Profile routes
 
@@ -39,7 +36,16 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
+    Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
+
+//
 });
+
+Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
+Route::post('/partner', [PartnerController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('partner.store');
 
 require __DIR__ . '/auth.php';
 
