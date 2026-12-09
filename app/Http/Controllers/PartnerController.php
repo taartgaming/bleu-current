@@ -26,7 +26,7 @@ class PartnerController extends Controller
             'remainingShort' => $this->short($remaining),
         ]);
     }
-    
+
     public function overview()
     {
         $partners = Partner::confirmed()
@@ -35,7 +35,7 @@ class PartnerController extends Controller
 
         $raised = (int)Partner::confirmed()->sum('amount');
 
-        return view('ourPartners', [
+        return view('ourpartners', [
             'partners' => $partners,
             'raisedShort' => $this->short($raised),
             'goalShort' => $this->short(self::GOAL),
