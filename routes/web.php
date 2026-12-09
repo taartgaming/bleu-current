@@ -1,11 +1,15 @@
+
 <?php
 
+use App\Http\Controllers\ChatbotController;
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PartnerController;
 use Illuminate\Support\Facades\Route;
 
 // Homepage
 
-Route::get('/home', function () {
+Route::get('/', function () {
 
     return view('home');
 
@@ -38,10 +42,22 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-});
+    Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
+    Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
 
+//
+});
+Route::post('/chat', ChatbotController::class)->name('chat.send');
+
+Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
+Route::post('/partner', [PartnerController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('partner.store');
+// Our Partners
+
+Route::get('/our-partners', [PartnerController::class, 'overview'])
+    ->name('partners.index');
 
 require __DIR__ . '/auth.php';
-
 
 
