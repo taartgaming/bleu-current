@@ -46,13 +46,11 @@ class PartnerController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'amount' => ['required', 'integer', 'min:1', 'max:10000000'],
             'company' => ['required', 'string', 'max:255'],
             'industry' => ['required', 'string', 'max:255'],
             'tagline' => ['nullable', 'string', 'max:80'],
             'contact_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'consent' => ['accepted'],
         ]);
 
         // On errors, go back to the form itself instead of the top of the page.
@@ -62,16 +60,11 @@ class PartnerController extends Controller
                 ->withInput();
         }
 
-        $validated = $validator->validated();
-
-        // Saved without confirmed_at: it only counts once the team confirms the donation.
-        Partner::create([
-            ...collect($validated)->except('consent')->all(),
-            'consented_at' => now(),
-        ]);
+        // No amount yet: it's agreed on in the conversation and filled in by the team, together with confirmed_at.
+        Partner::create($validator->validated());
 
         return redirect()->to(route('partner.index') . '#pledge')
-            ->with('status', 'Thanks for your pledge! We will contact you to confirm.');
+            ->with('status', 'Thanks for reaching out! We\'ll be in touch soon for a friendly chat.');
     }
 
     // 1000000 -> "$1M", 100000 -> "$100K"
