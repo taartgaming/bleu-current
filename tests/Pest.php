@@ -1,5 +1,6 @@
 <?php
 
+use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,6 +17,8 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
+    // users.role_id defaults to 3 and has a foreign key to roles.
+    ->beforeEach(fn () => $this->seed(RoleSeeder::class))
     ->in('Feature');
 
 /*
