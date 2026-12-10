@@ -1,15 +1,10 @@
-
 <?php
 
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\PartnerController;
-<<<<<<< HEAD
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubscriptionController;
-use App\Http\Controllers\UserProfileController;
-=======
->>>>>>> 67fcbc9518a59f0b746d930e02f0efb465d02618
 use Illuminate\Support\Facades\Route;
 
 // Homepage
@@ -67,4 +62,4 @@ Route::post('/partner', [PartnerController::class, 'store'])
 Route::get('/our-partners', [PartnerController::class, 'overview'])
     ->name('partners.index');
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
