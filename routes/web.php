@@ -1,8 +1,9 @@
-
 <?php
 
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DonationController;
+use App\Http\Controllers\DonationHistoryController;
+use App\Http\Controllers\DonationReceiptController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PartnerController;
 use Illuminate\Support\Facades\Route;
@@ -44,7 +45,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
     Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
-
+    Route::get('/profile/donations', [DonationHistoryController::class, 'index'])->name('donations.history');
+    Route::get('/profile/donations/{donation}/receipt', DonationReceiptController::class)->name('donations.receipt');
 //
 });
 Route::post('/chat', ChatbotController::class)->name('chat.send');

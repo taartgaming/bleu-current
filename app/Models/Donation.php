@@ -9,9 +9,18 @@ class Donation extends Model
 {
     protected $fillable = [
         'user_id',
+        'date',
         'amount',
         'frequency',
+        'type_id',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'date' => 'datetime',
+        ];
+    }
 
     public function user(): BelongsTo
     {
