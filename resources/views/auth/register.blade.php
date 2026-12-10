@@ -6,7 +6,7 @@
     </div>
 
     {{-- Registration form --}}
-    <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data">
+    <form method="POST" action="{{ route('register') }}">
         @csrf
 
         {{-- Name --}}

@@ -47,12 +47,6 @@
 
             <!-- Right Navigation Actions -->
             <div class="hidden sm:flex items-center space-x-4">
-
-                <a href="{{ route('donations.index') }}"
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
-                    {{ __('Help clean the ocean') }}
-                </a>
-
                 @guest
                     <a href="{{ route('login') }}"
                        class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
@@ -62,10 +56,8 @@
                 @endguest
 
                 @auth
-                    <a href="{{ route('users.me') }}"
-                       class="inline-flex items-center gap-2 pl-1 pr-5 py-1 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
-                        <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}"
-                             class="w-8 h-8 rounded-full object-cover bg-white">
+                    <a href="{{ route('profile.edit') }}"
+                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                         {{ __('Profile') }}
                     </a>
 
@@ -144,12 +136,6 @@
                     {{ __('Our Partners') }}
                 </x-responsive-nav-link>
 
-                <div class="px-4 py-2">
-                    <a href="{{ route('donations.index') }}"
-                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
-                        {{ __('Help clean the ocean') }}
-                    </a>
-                </div>
 
                 @guest
                     <div class="px-4 py-2">

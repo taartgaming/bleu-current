@@ -6,15 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
+        Schema::disableForeignKeyConstraints();
+
         Schema::create('badges', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('name');
-            $table->string('badge_picture');
         });
+
+        Schema::enableForeignKeyConstraints();
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::dropIfExists('badges');
