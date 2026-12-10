@@ -3,34 +3,59 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donation;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Subscription;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Illuminate\Support\Facades\Auth;
 
 class DonationController extends Controller
 {
-    public function index(): View
-    {
-        return view('donate'); // adjust to match your blade filename
+    // Show the donate page.
+    public function index() {
+        return view('donate');
     }
 
-    public function store(Request $request): RedirectResponse
-    {
+    public function store(Request $request) {
+        // Validate before saving.
         $validated = $request->validate([
-            'amount' => ['required', 'numeric', 'min:1'],
-            'frequency' => ['required', 'in:one-time,weekly,monthly,yearly'],
-            'agree_terms' => ['accepted'],
+            'amount' => 'required|numeric|min:1',
+            'frequency' => 'required|in:one-time,weekly,monthly,yearly',
+            'agree_terms' => 'accepted',
         ]);
 
-        Donation::create([
-            'user_id' => $request->user()?->id,
-            'amount' => $validated['amount'],
-            'frequency' => $validated['frequency'],
-        ]);
+        // Data the server knows and not from the form.
+        $userId = Auth::id();
+        $businessId = null;
+        if (Auth::check()) {
+            $businessId = Auth::user()->business_id;
+        }
 
-        return back()->with(
-            'success',
-            "Thank you! Your €{$validated['amount']} ({$validated['frequency']}) donation has been recorded."
-        );
+        if ($validated['frequency'] == 'one-time') {
+            // One time -> a normal donation.
+            Donation::create([
+                'user_id' => $userId,
+                'business_id' => $businessId,
+                'amount' => $validated['amount'],
+            ]);
+        } else {
+            // Weekly / monthly / yearly -> a subscription.
+            // The database uses week, month, year.
+            if ($validated['frequency'] == 'weekly') {
+                $billingCycle = 'week';
+            } elseif ($validated['frequency'] == 'monthly') {
+                $billingCycle = 'month';
+            } else {
+                $billingCycle = 'year';
+            }
+
+            Subscription::create([
+                'user_id' => $userId,
+                'business_id' => $businessId,
+                'amount' => $validated['amount'],
+                'billing_cycle' => $billingCycle,
+                'started_at' => now(),
+            ]);
+        }
+
+        return back()->with('success', 'Thank you! Your donation of €' . $validated['amount'] . ' has been recorded.');
     }
 }
