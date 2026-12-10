@@ -1,12 +1,6 @@
 <?php
 
 use App\Models\User;
-use Database\Seeders\RoleSeeder;
-
-beforeEach(function () {
-    // users.role_id defaults to 3 and has a foreign key to roles
-    $this->seed(RoleSeeder::class);
-});
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -88,39 +82,4 @@ test('correct password must be provided to delete account', function () {
         ->assertRedirect('/profile');
 
     $this->assertNotNull($user->fresh());
-});
-
-test('slug is updated when the name changes', function () {
-    $user = User::factory()->create(['name' => 'Old Name']);
-    $this->assertSame('old-name', $user->slug);
-
-    $this->actingAs($user)
-        ->patch('/profile', [
-            'name' => 'New Name',
-            'email' => $user->email,
-        ])
-        ->assertSessionHasNoErrors();
-
-    $this->assertSame('new-name', $user->refresh()->slug);
-    $this->get('/users/new-name')->assertOk();
-    $this->get('/users/old-name')->assertNotFound();
-});
-
-test('updated slug stays unique', function () {
-    User::factory()->create(['name' => 'Taken Name']);
-    $user = User::factory()->create(['name' => 'Other Name']);
-
-    $user->update(['name' => 'Taken Name']);
-
-    $this->assertSame('taken-name-2', $user->refresh()->slug);
-});
-
-test('slug is unchanged when the name is unchanged', function () {
-    User::factory()->create(['name' => 'Same Name']);
-    $user = User::factory()->create(['name' => 'Same Name']);
-    $this->assertSame('same-name-2', $user->slug);
-
-    $user->update(['email' => 'changed@example.com']);
-
-    $this->assertSame('same-name-2', $user->refresh()->slug);
 });

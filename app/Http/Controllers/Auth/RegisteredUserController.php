@@ -54,20 +54,12 @@ class RegisteredUserController extends Controller
                     }
                 },
             ],
-            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
-
-        // Save the profile picture in storage/app/public/avatars (only if one was uploaded).
-        $avatarPath = null;
-        if ($request->hasFile('avatar')) {
-            $avatarPath = $request->file('avatar')->store('avatars', 'public');
-        }
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'avatar' => $avatarPath,
         ]);
 
         event(new Registered($user));

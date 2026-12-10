@@ -1,11 +1,15 @@
+
 <?php
 
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\PartnerController;
+<<<<<<< HEAD
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserProfileController;
+=======
+>>>>>>> 67fcbc9518a59f0b746d930e02f0efb465d02618
 use Illuminate\Support\Facades\Route;
 
 // Homepage
@@ -24,15 +28,18 @@ Route::get('/ourMission', function () {
 
 })->name('ourMission');
 
-// Donate
 
-Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
-Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
+Route::post('/contact', [\App\Http\Controllers\ContactControler::class, 'store'])->name('contact.store');
+Route::get('/contact', [\App\Http\Controllers\ContactControler::class, 'create'])->name('contact.create');
 
-// Profile routes
+Route::get('/contact/message', function () {
+
+    return view('contact.message');
+
+})->name('contactMessage');
+
+
 Route::middleware('auth')->group(function () {
-
-    Route::get('/me', [UserProfileController::class, 'me'])->name('users.me');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 
@@ -50,10 +57,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/subscriptions/{subscription}/cancel', [SubscriptionController::class, 'cancel'])->name('subscriptions.cancel');
 });
 Route::post('/chat', ChatbotController::class)->name('chat.send');
-
-// Public user profile
-
-Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
 
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
 Route::post('/partner', [PartnerController::class, 'store'])
