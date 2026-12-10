@@ -142,13 +142,6 @@
                     {{ __('Our Partners') }}
                 </x-responsive-nav-link>
 
-                <div class="px-4 py-2">
-                    <a href="{{ route('donations.index') }}"
-                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
-                        {{ __('Help clean the ocean') }}
-                    </a>
-                </div>
-
                 @guest
                     <div class="px-4 py-2">
                         <a href="{{ route('login') }}"
