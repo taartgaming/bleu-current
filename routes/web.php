@@ -25,6 +25,13 @@ Route::get('/ourMission', function () {
 })->name('ourMission');
 
 
+Route::get('/instagram', function () {
+
+    return view('instagram');
+
+})->name('instagram');
+
+
 Route::post('/contact', [\App\Http\Controllers\ContactControler::class, 'store'])->name('contact.store');
 Route::get('/contact', [\App\Http\Controllers\ContactControler::class, 'create'])->name('contact.create');
 

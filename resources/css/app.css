@@ -411,3 +411,60 @@
 [x-cloak] {
     display: none !important;
 }
+
+
+.left-menu-options {
+    width: 240px;
+    min-height: 100vh;
+    background-color: #0b0d10;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: proxima-nova, sans-serif;
+}
+
+.left-menu-above-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+.left-menu-down-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+.page-title {
+    color: #ffffff;
+    font-size: 1.60rem;
+    font-weight: 700;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.left-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.left-menu-item:hover {
+    background-color: #181c22;
+}
+
+.left-menu-item.active {
+    font-weight: 700;
+    background-color: #161b22;
+}
+
+.left-menu-icon {
+    width: 22px;
+}
