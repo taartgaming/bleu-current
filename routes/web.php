@@ -2,8 +2,9 @@
 
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DonationController;
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,7 +43,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
     Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
 
-//
+    // Manage your own subscriptions (from the profile page).
+    Route::patch('/subscriptions/{subscription}', [SubscriptionController::class, 'update'])->name('subscriptions.update');
+    Route::patch('/subscriptions/{subscription}/pause', [SubscriptionController::class, 'pause'])->name('subscriptions.pause');
+    Route::patch('/subscriptions/{subscription}/resume', [SubscriptionController::class, 'resume'])->name('subscriptions.resume');
+    Route::patch('/subscriptions/{subscription}/cancel', [SubscriptionController::class, 'cancel'])->name('subscriptions.cancel');
 });
 Route::post('/chat', ChatbotController::class)->name('chat.send');
 
@@ -59,6 +64,4 @@ Route::post('/partner', [PartnerController::class, 'store'])
 Route::get('/our-partners', [PartnerController::class, 'overview'])
     ->name('partners.index');
 
-require __DIR__ . '/auth.php';
-
-
+require __DIR__.'/auth.php';

@@ -14,6 +14,20 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            // Blue Current style guide (same tokens as components/profile-styles).
+            colors: {
+                brand: {
+                    DEFAULT: '#01CBE1',
+                    hover: '#00B7CB',
+                    dark: '#0089A0',
+                    light: '#CCF3FF',
+                    tint: '#F2FCFD',
+                },
+                navy: '#003B64',
+                ink: '#001B3A',
+                line: '#EAEAEA',
+                muted: '#8A8A8A',
+            },
         },
     },
 
