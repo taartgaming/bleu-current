@@ -36,7 +36,7 @@ class ContactMailer
             $mail->Port = 587;
 
             $mail->setFrom('bluecurrentorg@gmail.com', 'Blue Current');
-            $mail->addAddress($contact->email);
+            $mail->addAddress($contact->email, $contact->name);
 
 
 //            $mail->setFrom('davenagesser12@gmail.com', 'Nieuwe vraag');
