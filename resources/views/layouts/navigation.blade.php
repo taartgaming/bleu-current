@@ -47,6 +47,12 @@
 
             <!-- Right Navigation Actions -->
             <div class="hidden sm:flex items-center space-x-4">
+
+                <a href="{{ route('donations.index') }}"
+                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                    {{ __('Help clean the ocean') }}
+                </a>
+
                 @guest
                     <a href="{{ route('login') }}"
                        class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
@@ -135,7 +141,6 @@
                 <x-responsive-nav-link :href="route('partners.index')" :active="request()->routeIs('partners.index')">
                     {{ __('Our Partners') }}
                 </x-responsive-nav-link>
-
 
                 @guest
                     <div class="px-4 py-2">
