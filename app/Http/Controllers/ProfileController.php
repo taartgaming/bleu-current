@@ -18,6 +18,11 @@ class ProfileController extends Controller
     {
         return view('profile.edit', [
             'user' => $request->user(),
+            // Open subscriptions first, newest first.
+            'subscriptions' => $request->user()->subscriptions()
+                ->orderByRaw("status = 'cancelled'")
+                ->latest('started_at')
+                ->get(),
         ]);
     }
 

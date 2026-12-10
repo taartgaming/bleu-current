@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\ChatbotController;
@@ -6,6 +7,8 @@ use App\Http\Controllers\DonationHistoryController;
 use App\Http\Controllers\DonationReceiptController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 // Homepage
@@ -48,6 +51,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile/donations', [DonationHistoryController::class, 'index'])->name('donations.history');
     Route::get('/profile/donations/{donation}/receipt', DonationReceiptController::class)->name('donations.receipt');
 //
+
+    // Manage your own subscriptions (from the profile page).
+    Route::patch('/subscriptions/{subscription}', [SubscriptionController::class, 'update'])->name('subscriptions.update');
+    Route::patch('/subscriptions/{subscription}/pause', [SubscriptionController::class, 'pause'])->name('subscriptions.pause');
+    Route::patch('/subscriptions/{subscription}/resume', [SubscriptionController::class, 'resume'])->name('subscriptions.resume');
+    Route::patch('/subscriptions/{subscription}/cancel', [SubscriptionController::class, 'cancel'])->name('subscriptions.cancel');
 });
 Route::post('/chat', ChatbotController::class)->name('chat.send');
 
