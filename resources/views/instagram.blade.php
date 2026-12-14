@@ -182,9 +182,25 @@
                             <path
                                 d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
                         </svg>
-                        <p class="impact-text">Verified Positive Impact</p>
+                        <button id="open-impact-modal" class="impact-text">Verified Positive Impact</button>
                         <p class="impact-dot">&bull;</p>
                         <p class="impact-amount">$48.700 donated to The Ocean Cleanup projects</p>
+                    </div>
+
+                    <div class="impact-modal" id="impact-modal">
+                        <div class="impact-modal-box">
+                            <img class="postive-impact-image" src="{{ asset('images/popup-instagram.png') }}"
+                                 alt="Ocean Cleaning Image">
+                            <div class="impact-modal-overlay"></div>
+
+                            <div class="impact-modal-information">
+                                <button type="button" class="impact-close" id="close-impact-modal">&times;</button>
+                                <p class="verified-impact-badge">Verified Positive Impact</p>
+                                <h2>Are you joining in too?</h2>
+                                <p>Together, we are making the ocean cleaner through ocean cleanup projects</p>
+                                <a href="/" class="impact-link-to-website">Visit our website</a>
+                            </div>
+                        </div>
                     </div>
 
                     <a href="https://www.instagram.com/iamkelemessi17/">
@@ -214,6 +230,41 @@
                 <p>Our Projects</p>
             </div>
         </div>
+
+        <div class="profile-tabs">
+            <button class="profile-tab active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <p>Posts</p>
+            </button>
+
+            <button class="profile-tab">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                    <polygon points="10 8 16 12 10 16 10 8"/>
+                </svg>
+                <p>Reels</p>
+            </button>
+
+            <button class="profile-tab">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <p>Tagged</p>
+            </button>
+        </div>
+
+        <div class="posts-container">
+            <img src="{{ asset('images/insta-home.png') }}" alt="Post 1">
+
+        </div>
+
     </div>
+
 
 </main>
