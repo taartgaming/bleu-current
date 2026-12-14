@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Partner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use App\Mail\NewPartnerRequest;
+use App\Mail\PartnerRequestReceived;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class PartnerController extends Controller
 {
@@ -53,15 +57,23 @@ class PartnerController extends Controller
             'email' => ['required', 'email', 'max:255'],
         ]);
 
-        // On errors, go back to the form itself instead of the top of the page.
         if ($validator->fails()) {
             return redirect()->to(route('partner.index') . '#pledge')
                 ->withErrors($validator)
                 ->withInput();
         }
 
-        // No amount yet: it's agreed on in the conversation and filled in by the team, together with confirmed_at.
-        Partner::create($validator->validated());
+        $partner = Partner::create($validator->validated());
+
+        try {
+            Mail::to($partner->email, $partner->contact_name)->send(new PartnerRequestReceived($partner));
+
+            if ($team = config('mail.partner_team_address')) {
+                Mail::to($team)->send(new NewPartnerRequest($partner));
+            }
+        } catch (\Throwable $e) {
+            Log::error('Partner request mail failed', ['partner_id' => $partner->id, 'error' => $e->getMessage()]);
+        }
 
         return redirect()->to(route('partner.index') . '#pledge')
             ->with('status', 'Thanks for reaching out! We\'ll be in touch soon for a friendly chat.');
