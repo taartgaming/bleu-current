@@ -19,13 +19,13 @@
         {{-- Email --}}
         <div class="auth-field">
             <label for="email" class="auth-label">
-                Email address
+                Email or username
             </label>
 
             <input
                 id="email"
                 class="auth-input"
-                type="email"
+                type="text"
                 name="email"
                 value="{{ old('email') }}"
                 required

@@ -1,6 +1,9 @@
 import Alpine from 'alpinejs';
+import blogPostForm from './blog-editor';
 
 window.Alpine = Alpine;
+
+Alpine.data('blogPostForm', blogPostForm);
 
 Alpine.start();
 

@@ -29,6 +29,10 @@
                         {{ __('Our Mission') }}
                     </x-nav-link>
 
+                    <x-nav-link :href="route('blog.index')" :active="request()->routeIs('blog.*')">
+                        {{ __('Blog') }}
+                    </x-nav-link>
+
                     <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                         {{ __('Donate') }}
@@ -60,6 +64,13 @@
                     </a>
 
                 @endguest
+
+                @can('access-admin')
+                    <a href="{{ route('admin.blog.index') }}"
+                       class="inline-flex items-center px-5 py-2 rounded-full border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-100 transition duration-200">
+                        {{ __('Admin') }}
+                    </a>
+                @endcan
 
                 @auth
                     <a href="{{ route('users.me') }}"
@@ -132,6 +143,10 @@
                     {{ __('Our Mission') }}
                 </x-responsive-nav-link>
 
+                <x-responsive-nav-link :href="route('blog.index')" :active="request()->routeIs('blog.*')">
+                    {{ __('Blog') }}
+                </x-responsive-nav-link>
+
                 <x-responsive-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
                     {{ __('Donate') }}
                 </x-responsive-nav-link>
@@ -152,6 +167,12 @@
                         </a>
                     </div>
                 @endguest
+
+                @can('access-admin')
+                    <x-responsive-nav-link :href="route('admin.blog.index')" :active="request()->routeIs('admin.*')">
+                        {{ __('Admin') }}
+                    </x-responsive-nav-link>
+                @endcan
 
                 @auth
                     <x-responsive-nav-link :href="route('profile.edit')">

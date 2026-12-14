@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryController;
+use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ChatbotController;
+use App\Http\Controllers\ContactControler;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProfileController;
@@ -24,16 +28,14 @@ Route::get('/ourMission', function () {
 
 })->name('ourMission');
 
-
 Route::get('/instagram', function () {
 
     return view('instagram');
 
 })->name('instagram');
 
-
-Route::post('/contact', [\App\Http\Controllers\ContactControler::class, 'store'])->name('contact.store');
-Route::get('/contact', [\App\Http\Controllers\ContactControler::class, 'create'])->name('contact.create');
+Route::post('/contact', [ContactControler::class, 'store'])->name('contact.store');
+Route::get('/contact', [ContactControler::class, 'create'])->name('contact.create');
 
 Route::get('/contact/message', function () {
 
@@ -76,4 +78,32 @@ Route::post('/partner', [PartnerController::class, 'store'])
 Route::get('/our-partners', [PartnerController::class, 'overview'])
     ->name('partners.index');
 
-require __DIR__ . '/auth.php';
+// Blog
+
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/category/{category}', [BlogController::class, 'category'])->name('blog.category');
+Route::get('/blog/{post}', [BlogController::class, 'show'])->name('blog.show');
+
+// Admin (only users with the admin role)
+
+Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
+
+    Route::redirect('/', '/admin/blog')->name('dashboard');
+
+    Route::get('/blog', [AdminBlogPostController::class, 'index'])->name('blog.index');
+    Route::get('/blog/create', [AdminBlogPostController::class, 'create'])->name('blog.create');
+    Route::post('/blog', [AdminBlogPostController::class, 'store'])->name('blog.store');
+    Route::post('/blog/images', [AdminBlogPostController::class, 'uploadImage'])->name('blog.images.store');
+    Route::get('/blog/{post}/edit', [AdminBlogPostController::class, 'edit'])->name('blog.edit');
+    Route::get('/blog/{post}/preview', [AdminBlogPostController::class, 'preview'])->name('blog.preview');
+    Route::put('/blog/{post}', [AdminBlogPostController::class, 'update'])->name('blog.update');
+    Route::delete('/blog/{post}', [AdminBlogPostController::class, 'destroy'])->name('blog.destroy');
+
+    Route::get('/categories', [AdminBlogCategoryController::class, 'index'])->name('categories.index');
+    Route::post('/categories', [AdminBlogCategoryController::class, 'store'])->name('categories.store');
+    Route::get('/categories/{category}/edit', [AdminBlogCategoryController::class, 'edit'])->name('categories.edit');
+    Route::put('/categories/{category}', [AdminBlogCategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categories/{category}', [AdminBlogCategoryController::class, 'destroy'])->name('categories.destroy');
+});
+
+require __DIR__.'/auth.php';

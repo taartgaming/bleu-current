@@ -1,29 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-{{-- 
-[] Use Universal file for CSS
-[] Make page dynamic + user must login
-[] Use where needed components instead of having everything in this file
-    Nav
-    footer
-[x] Add skeleton in case of slow internet
-[x] Add lazy loading
-
---}}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $user->name }} · Blue Current</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    {{-- This is pure for the demo, obviously will be organized after. --}}
-  <x-profile-styles />
-    <x-skeleton />
-</head>
-
-<body>
 
     <x-app-layout>
+    <x-profile-styles />
+    <x-skeleton />
     <main class="container" aria-busy="true">
 
         <!-- ============ PROFILE HEADER ============ -->
