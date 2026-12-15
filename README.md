@@ -94,6 +94,7 @@ The exact steps depend on your hosting provider. For a typical Linux host or VM:
    php artisan migrate --force
    php artisan storage:link
    php artisan optimize
+   php artisan db:seed
    ```
 
 7. Check the deployed site, logs, database connectivity, outbound email, and any configured chatbot provider. Configure a process manager for queue workers or scheduled tasks if the deployed application uses them.
