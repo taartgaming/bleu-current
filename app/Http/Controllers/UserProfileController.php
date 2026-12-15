@@ -19,17 +19,6 @@ class UserProfileController extends Controller
         $totalDonated = $user->donations()->sum('amount');
         $lastDonation = $user->donations()->latest()->first();
 
-        // Leaderboard: count how many users donated more than this user.
-        $rank = null;
-        if ($totalDonated > 0) {
-            $rank = 1;
-            foreach (User::all() as $otherUser) {
-                if ($otherUser->donations()->sum('amount') > $totalDonated) {
-                    $rank++;
-                }
-            }
-        }
-
         // Newest badges first.
         $badges = $user->badges()->orderBy('earned_at', 'desc')->get();
 
@@ -53,7 +42,6 @@ class UserProfileController extends Controller
             'isOwnProfile' => Auth::id() == $user->id,
             'totalDonated' => $totalDonated,
             'lastDonation' => $lastDonation,
-            'rank' => $rank,
             'badges' => $badges,
             'challenges' => $challenges,
         ]);
