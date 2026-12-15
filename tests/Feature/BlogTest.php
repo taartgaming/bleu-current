@@ -116,3 +116,44 @@ test('image URLs saved with the full APP_URL are made relative again', function 
 
     expect($html)->toBe('<figure><img src="/storage/blog/content/a.png" alt=""></figure>');
 });
+
+test('YouTube videos from the editor are kept as a clean no-cookie embed', function () {
+    $html = app(BlogContentSanitizer::class)->clean(
+        '<div data-youtube-video onclick="x()"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=1&start=30" width="640" onload="steal()"></iframe></div>'
+    );
+
+    expect($html)
+        ->toContain('<div data-youtube-video="">')
+        ->toContain('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?start=30"')
+        ->toContain('allowfullscreen')
+        ->not->toContain('onload')
+        ->not->toContain('onclick')
+        ->not->toContain('controls=1');
+});
+
+test('the start time of a YouTube share link is kept', function () {
+    $html = app(BlogContentSanitizer::class)->clean(
+        '<div data-youtube-video><iframe src="https://www.youtube-nocookie.com/embed/9bZkp7q19f0?t=42"></iframe></div>'
+    );
+
+    expect($html)->toContain('src="https://www.youtube-nocookie.com/embed/9bZkp7q19f0?start=42"');
+});
+
+test('iframes that are not YouTube are removed', function (string $iframe) {
+    expect(app(BlogContentSanitizer::class)->clean('<p>Hi</p>'.$iframe))->toBe('<p>Hi</p>');
+})->with([
+    'other site' => '<iframe src="https://evil.example/embed/dQw4w9WgXcQ"></iframe>',
+    'look-alike host' => '<div data-youtube-video><iframe src="https://www.youtube.com.evil.example/embed/dQw4w9WgXcQ"></iframe></div>',
+    'javascript url' => '<iframe src="javascript:alert(1)"></iframe>',
+    'wrapper without iframe' => '<div data-youtube-video><script>alert(1)</script></div>',
+]);
+
+test('a post with a video shows the video on the blog', function () {
+    $post = BlogPost::factory()->create([
+        'body' => app(BlogContentSanitizer::class)->clean('<p>Watch this:</p><div data-youtube-video><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"></iframe></div>'),
+    ]);
+
+    $this->get(route('blog.show', $post))
+        ->assertOk()
+        ->assertSee('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', false);
+});

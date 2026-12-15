@@ -2,6 +2,10 @@
 @php
     $isNew = ! $post->exists;
     $publishedAt = old('published_at', $post->published_at?->format('Y-m-d\TH:i'));
+    $isLive = $post->isPublished();
+    $isScheduled = $post->status === \App\Models\BlogPost::STATUS_PUBLISHED && $post->published_at?->isFuture();
+    $publishWhen = old('publish_when', $post->published_at?->isFuture() ? 'later' : 'now');
+    $publishLabels = ['now' => $isLive ? 'Update' : 'Publish now', 'later' => 'Schedule post'];
     $input = 'block w-full rounded-[10px] border-hairline text-sm text-copy-strong focus:border-ocean-bright focus:ring-ocean-bright';
     $label = 'block text-[13px] font-bold text-copy-strong';
     // old('body') is raw input from a failed save, so clean it again before showing it.
@@ -23,12 +27,14 @@
         @endif
 
         <button type="submit" form="post-form" name="intent" value="draft"
+                title="{{ $isLive ? 'Takes the post off the blog and keeps it as a draft' : 'Saves your work. Nobody can see it yet.' }}"
                 class="ml-3 inline-flex h-[37px] items-center rounded-full border border-hairline bg-white px-4 text-sm text-copy-strong transition hover:bg-canvas">
-            Save draft
+            {{ $isLive ? 'Move to drafts' : 'Save draft' }}
         </button>
         <button type="submit" form="post-form" name="intent" value="publish"
-                class="inline-flex h-9 w-[110px] items-center justify-center rounded-full bg-ocean-bright text-sm font-bold text-white transition hover:bg-ocean">
-            {{ $post->isPublished() ? 'Update' : 'Publish' }}
+                x-data="{ labels: @js($publishLabels), mode: @js($publishWhen) }" @publish-mode.window="mode = $event.detail"
+                class="inline-flex h-9 min-w-[110px] items-center justify-center rounded-full bg-ocean-bright px-4 text-sm font-bold text-white transition hover:bg-ocean">
+            <span x-text="labels[mode]">{{ $publishLabels[$publishWhen] }}</span>
         </button>
     </x-slot:actions>
 
@@ -52,6 +58,9 @@
               'slug' => old('slug', $post->slug ?? ''),
               'excerpt' => old('excerpt', $post->excerpt ?? ''),
               'status' => old('status', $post->status),
+              'isLive' => $isLive,
+              'publishWhen' => $publishWhen,
+              'publishedAt' => $publishedAt,
               'featured' => (bool) old('is_featured', $post->is_featured),
               'heroUrl' => $post->hero_image ? $post->coverUrl('preview') : null,
               'illustrationUrl' => \App\Models\BlogPost::illustrationUrl($post->illustration, 'preview'),
@@ -134,19 +143,19 @@
                         <button type="button" class="{{ $tool }} font-bold" :class="active.ol && 'bg-ocean-mist text-ocean'" @mousedown.prevent @click="format('insertOrderedList')" title="Numbered list">1≡</button>
                         <span class="mx-1 h-5 w-px bg-hairline"></span>
                         <button type="button" class="{{ $tool }} font-bold" :class="active.block === 'blockquote' && 'bg-ocean-mist text-ocean'" @mousedown.prevent @click="block('blockquote')" title="Quote">❝</button>
-                        <button type="button" class="{{ $tool }} font-bold" @mousedown.prevent @click="link()" title="Link">Link</button>
+                        <button type="button" class="{{ $tool }} font-bold" :class="active.link && 'bg-ocean-mist text-ocean'" @mousedown.prevent @click="link()" title="Link">Link</button>
                         <button type="button" class="{{ $tool }} font-bold" @mousedown.prevent @click="$refs.imageInput.click()" title="Image" :disabled="uploading">
                             <span x-text="uploading ? 'Uploading…' : 'Image'"></span>
                         </button>
                         <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" x-ref="imageInput" @change="insertImage($event)">
+                        <button type="button" class="{{ $tool }} font-bold" @mousedown.prevent @click="video()" title="YouTube video">▶ Video</button>
                     </div>
 
-                    <div x-ref="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="content-label"
-                         class="blog-content blog-content--editor min-h-[360px] px-4 py-5 focus:outline-none"
-                         @input="onInput()" @keyup="refreshState()" @mouseup="refreshState()" @click="selectImage($event)"
-                         @paste="paste($event)">{!! $editorHtml !!}</div>
+                    {{-- Tiptap mounts the editor here (resources/js/blog-editor.js). --}}
+                    <div x-ref="editor"></div>
                 </div>
-                <textarea name="body" x-ref="body" class="hidden">{{ old('body', $post->body) }}</textarea>
+                <textarea name="body" x-ref="body" class="hidden">{{ $editorHtml }}</textarea>
+                <p class="mt-2 text-xs text-muted">Tip: paste a YouTube link on an empty line and it becomes a video.</p>
 
                 <div class="mt-3 flex justify-between text-xs text-muted">
                     <span x-text="`${words} words · ~${Math.max(1, Math.ceil(words / 200))} min read`"></span>
@@ -156,24 +165,78 @@
         </div>
 
         <div class="space-y-4">
-            {{-- Publish --}}
+            {{-- Publish: two big, plain choices instead of a status dropdown + date box. --}}
             <section class="rounded-[14px] border border-line bg-white p-4">
                 <h2 class="text-[15px] font-bold text-copy-strong">Publish</h2>
 
-                <label for="status" class="{{ $label }} mt-4">Status</label>
-                <div class="relative mt-2">
-                    <span class="pointer-events-none absolute left-3.5 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full"
-                          :class="status === 'published' ? 'bg-ocean-bright' : 'bg-warning'"></span>
-                    <select id="status" name="status" x-model="status" class="{{ $input }} h-[41px] pl-8">
-                        <option value="draft">Draft</option>
-                        <option value="published">Published</option>
-                    </select>
+                {{-- Where the post stands right now, in one sentence. --}}
+                <p class="mt-3 flex items-start gap-2 rounded-[10px] bg-canvas px-3 py-2.5 text-[13px] leading-5 text-copy">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {{ $isLive ? 'bg-ocean-bright' : 'bg-warning' }}"></span>
+                    <span>
+                        @if ($isLive)
+                            <strong class="text-copy-strong">Live on the blog</strong> since {{ $post->published_at->format('j F Y, H:i') }}.
+                        @elseif ($isScheduled)
+                            <strong class="text-copy-strong">Scheduled.</strong> Appears on {{ $post->published_at->format('l j F Y \a\t H:i') }}.
+                        @else
+                            <strong class="text-copy-strong">Not on the blog yet.</strong> Only admins can see this draft.
+                        @endif
+                    </span>
+                </p>
+
+                <fieldset class="mt-4">
+                    <legend class="{{ $label }}">When should visitors see this post?</legend>
+                    <input type="hidden" name="status" value="{{ old('status', $post->status) }}">
+                    <input type="hidden" name="published_at" :value="publishedAtValue()">
+
+                    @php($choice = 'flex cursor-pointer items-start gap-3 rounded-[10px] border-2 p-3 transition')
+                    <div class="mt-2 space-y-2">
+                        <label class="{{ $choice }}" :class="publishWhen === 'now' ? 'border-ocean-bright bg-ocean-mist' : 'border-hairline hover:border-ocean-bright/50'">
+                            <input type="radio" name="publish_when" value="now" class="mt-0.5 h-5 w-5 text-ocean-bright focus:ring-ocean-bright"
+                                   :checked="publishWhen === 'now'" @change="choosePublishWhen('now')">
+                            <span>
+                                <span class="block text-sm font-bold text-copy-strong">{{ $isLive ? 'Keep it on the blog' : 'Right now' }}</span>
+                                <span class="block text-xs leading-5 text-copy">{{ $isLive ? 'Your changes show up straight away.' : 'The post appears as soon as you click “Publish now”.' }}</span>
+                            </span>
+                        </label>
+
+                        <label class="{{ $choice }}" :class="publishWhen === 'later' ? 'border-ocean-bright bg-ocean-mist' : 'border-hairline hover:border-ocean-bright/50'">
+                            <input type="radio" name="publish_when" value="later" class="mt-0.5 h-5 w-5 text-ocean-bright focus:ring-ocean-bright"
+                                   :checked="publishWhen === 'later'" @change="choosePublishWhen('later')">
+                            <span>
+                                <span class="block text-sm font-bold text-copy-strong">On a later date</span>
+                                <span class="block text-xs leading-5 text-copy">Pick a day and time. The post appears by itself.</span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div x-show="publishWhen === 'later'" x-cloak class="mt-4 space-y-3">
+                    <div class="grid grid-cols-[1fr_110px] gap-2">
+                        <div>
+                            <label for="publish_date" class="{{ $label }}">Day</label>
+                            <input id="publish_date" type="date" x-model="publishDate" class="{{ $input }} mt-2 h-[41px]">
+                        </div>
+                        <div>
+                            <label for="publish_time" class="{{ $label }}">Time</label>
+                            <input id="publish_time" type="time" x-model="publishTime" class="{{ $input }} mt-2 h-[41px]">
+                        </div>
+                    </div>
+
+                    <p x-show="publishDate && ! publishInPast()" class="rounded-[10px] bg-ocean-mist px-3 py-2.5 text-[13px] leading-5 text-ocean-deep">
+                        This post will appear on <strong x-text="publishSummary()"></strong>.
+                    </p>
+                    <p x-show="publishInPast()" class="rounded-[10px] bg-danger/5 px-3 py-2.5 text-[13px] leading-5 text-danger" role="alert">
+                        This moment has already passed. Pick a later day, or choose “Right now”.
+                    </p>
                 </div>
 
-                <label for="published_at" class="{{ $label }} mt-4">Publish on</label>
-                <input id="published_at" name="published_at" type="datetime-local" value="{{ $publishedAt }}"
-                       class="{{ $input }} mt-2 h-[41px]">
-                <p class="mt-1 text-xs text-muted">Leave empty to publish right away. A date in the future schedules the post.</p>
+                {{-- The main action sits right under the choice, so nobody has to hunt for it. --}}
+                <button type="submit" name="intent" value="publish"
+                        class="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-ocean-bright text-[15px] font-bold text-white transition hover:bg-ocean"
+                        x-text="publishWhen === 'later' ? 'Schedule post' : @js($publishLabels['now'])">{{ $publishLabels[$publishWhen] }}</button>
+                <p class="mt-2 text-center text-xs text-muted">
+                    {{ $isLive ? 'Want to take it off the blog? Use “Move to drafts” at the top.' : 'Not ready yet? Use “Save draft” at the top.' }}
+                </p>
             </section>
 
             {{-- Details --}}

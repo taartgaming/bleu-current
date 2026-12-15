@@ -39,7 +39,15 @@ class BlogPostRequest extends FormRequest
             'body' => ['required', 'string'],
             'author_name' => ['required', 'string', 'max:255'],
             'status' => ['required', Rule::in(BlogPost::STATUSES)],
-            'published_at' => ['nullable', 'date'],
+            // "now" or "later", from the two choices in the Publish panel.
+            'publish_when' => ['nullable', Rule::in(['now', 'later'])],
+            'published_at' => [
+                'nullable',
+                'required_if:publish_when,later',
+                'date',
+                // Scheduling for a moment that already passed would publish straight away by surprise.
+                Rule::when($this->input('publish_when') === 'later' && $this->input('intent') === 'publish', 'after:now'),
+            ],
             'is_featured' => ['boolean'],
             'illustration' => ['nullable', Rule::in(BlogPost::ILLUSTRATIONS)],
             'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.BlogImageStore::MAX_KILOBYTES],
@@ -59,6 +67,8 @@ class BlogPostRequest extends FormRequest
             'body.required' => 'Write some content before saving.',
             'hero_image.uploaded' => 'The hero image could not be uploaded. The file may be bigger than the server allows (see upload_max_filesize in php.ini).',
             'hero_image.max' => 'The hero image can be at most 10 MB.',
+            'published_at.required_if' => 'Pick the day and time the post should appear, or choose "Right now".',
+            'published_at.after' => 'The day and time you picked have already passed. Pick a later moment, or choose "Right now".',
         ];
     }
 }

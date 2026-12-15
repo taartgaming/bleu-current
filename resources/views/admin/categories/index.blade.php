@@ -70,7 +70,8 @@
                                         <a href="{{ route('admin.categories.edit', $item) }}" class="font-bold text-ocean">Edit</a>
                                         @if ($item->posts_count === 0)
                                             <form method="POST" enctype="multipart/form-data" action="{{ route('admin.categories.destroy', $item) }}"
-                                                  onsubmit="return confirm('Delete “{{ addslashes($item->name) }}”? This cannot be undone.')">
+                                                  data-confirm-title="Delete this category?"
+                                                  data-confirm="“{{ $item->name }}” will be deleted. This cannot be undone.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="text-danger hover:underline">Delete</button>
@@ -96,8 +97,9 @@
                   thumbUrl: @js($category->thumbnail ? $category->thumbnailUrl() : null),
                   thumbPreview: null,
                   thumbRemoved: false,
-                  pickThumb(event) {
-                      const file = event.target.files[0];
+                  async pickThumb(event) {
+                      {{-- Same width the server scales thumbnails to (BlogCategoryController). --}}
+                      const file = await this.$shrinkInputImage(event.target, 800);
                       if (! file) return;
                       if (this.thumbPreview) URL.revokeObjectURL(this.thumbPreview);
                       this.thumbPreview = URL.createObjectURL(file);
@@ -163,7 +165,7 @@
                     </button>
                 </div>
                 <input type="hidden" name="remove_thumbnail" :value="thumbRemoved ? 1 : 0">
-                <p class="mt-1 text-xs text-muted">JPG, PNG or WebP, max 10 MB. Shown in the category header (about 3 : 2).</p>
+                <p class="mt-1 text-xs text-muted">JPG, PNG or WebP. Big photos are made smaller automatically. Shown in the category header (about 3 : 2).</p>
 
                 <fieldset class="mt-3" x-show="! (thumbPreview || thumbUrl)">
                     <legend class="text-xs text-muted">No photo? Pick an illustration:</legend>

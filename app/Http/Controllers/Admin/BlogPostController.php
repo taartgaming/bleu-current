@@ -37,7 +37,6 @@ class BlogPostController extends Controller
             'status' => BlogPost::STATUS_DRAFT,
             'author_name' => 'Blue Current team',
             'illustration' => 'beach',
-            'published_at' => now()->startOfHour()->addHour(),
         ]);
 
         return view('admin.blog.form', $this->formData($post));
@@ -128,7 +127,11 @@ class BlogPostController extends Controller
             default => $data['status'],
         };
 
-        $publishedAt = $data['published_at'] ?? null;
+        $publishedAt = match ($data['publish_when'] ?? null) {
+            // A post that is already live keeps its original date; otherwise it goes live now.
+            'now' => $post->isPublished() ? $post->published_at : null,
+            default => $data['published_at'] ?? null,
+        };
         if ($status === BlogPost::STATUS_PUBLISHED && $publishedAt === null) {
             $publishedAt = now();
         }

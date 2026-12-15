@@ -62,7 +62,8 @@
                                     <a href="{{ route('admin.blog.preview', $post) }}" class="text-copy hover:text-copy-strong">Preview</a>
                                     <a href="{{ route('admin.blog.edit', $post) }}" class="font-bold text-ocean">Edit</a>
                                     <form method="POST" action="{{ route('admin.blog.destroy', $post) }}"
-                                          onsubmit="return confirm('Delete “{{ addslashes($post->title) }}”? This cannot be undone.')">
+                                          data-confirm-title="Delete this post?"
+                                          data-confirm="“{{ $post->title }}” will be deleted. This cannot be undone.">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="text-danger hover:underline">Delete</button>

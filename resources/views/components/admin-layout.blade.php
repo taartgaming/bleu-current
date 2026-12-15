@@ -99,5 +99,7 @@
         </main>
     </div>
 </div>
+
+<x-dialog/>
 </body>
 </html>

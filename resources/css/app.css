@@ -103,8 +103,30 @@
         @apply aspect-[16/9] w-80 rounded-lg;
     }
 
-    .blog-content--editor img.is-selected {
+    /* YouTube videos: full width, 16:9, on the post page and in the editor. */
+    .blog-content div[data-youtube-video] {
+        @apply my-8;
+    }
+
+    .blog-content div[data-youtube-video] iframe {
+        @apply aspect-video h-auto w-full rounded-xl border-0;
+    }
+
+    /* In the editor a click selects the video (so Delete removes it) instead of playing it. */
+    .blog-content--editor div[data-youtube-video] iframe {
+        @apply pointer-events-none;
+    }
+
+    /* Tiptap marks the clicked image or video with this class. */
+    .blog-content--editor img.ProseMirror-selectednode,
+    .blog-content--editor div[data-youtube-video].ProseMirror-selectednode iframe {
         @apply ring-2 ring-ocean-bright ring-offset-2;
+    }
+
+    /* Tiptap's placeholder on an empty editor. */
+    .blog-content--editor p.is-editor-empty:first-child::before {
+        @apply pointer-events-none float-left h-0 text-muted;
+        content: attr(data-placeholder);
     }
 }
 

@@ -85,6 +85,82 @@ test('publish with a future date schedules the post', function () {
         ->and($post->isPublished())->toBeFalse();
 });
 
+test('choosing "right now" publishes straight away', function () {
+    $this->actingAs(User::factory()->admin()->create())
+        ->post(route('admin.blog.store'), validPostData(['intent' => 'publish', 'publish_when' => 'now', 'published_at' => '']))
+        ->assertSessionHasNoErrors();
+
+    expect(BlogPost::sole()->isPublished())->toBeTrue();
+});
+
+test('choosing "later" schedules the post for the picked moment', function () {
+    $when = now()->addDays(3)->setTime(9, 0);
+
+    $this->actingAs(User::factory()->admin()->create())
+        ->post(route('admin.blog.store'), validPostData([
+            'intent' => 'publish',
+            'publish_when' => 'later',
+            'published_at' => $when->format('Y-m-d\TH:i'),
+        ]))
+        ->assertSessionHasNoErrors();
+
+    $post = BlogPost::sole();
+    expect($post->isPublished())->toBeFalse()
+        ->and($post->published_at->equalTo($when))->toBeTrue();
+});
+
+test('choosing "later" needs a day and time in the future', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)
+        ->post(route('admin.blog.store'), validPostData(['intent' => 'publish', 'publish_when' => 'later', 'published_at' => '']))
+        ->assertSessionHasErrors('published_at');
+
+    $this->actingAs($admin)
+        ->post(route('admin.blog.store'), validPostData([
+            'intent' => 'publish',
+            'publish_when' => 'later',
+            'published_at' => now()->subDay()->format('Y-m-d\TH:i'),
+        ]))
+        ->assertSessionHasErrors('published_at');
+
+    expect(BlogPost::count())->toBe(0);
+});
+
+test('updating a live post keeps its original publish date', function () {
+    $post = BlogPost::factory()->create(['status' => 'published', 'published_at' => now()->subWeek()->startOfMinute()]);
+    $original = $post->published_at;
+
+    $this->actingAs(User::factory()->admin()->create())
+        ->put(route('admin.blog.update', $post), validPostData([
+            'slug' => $post->slug,
+            'intent' => 'publish',
+            'publish_when' => 'now',
+            'published_at' => '',
+        ]))
+        ->assertSessionHasNoErrors();
+
+    expect($post->refresh()->published_at->equalTo($original))->toBeTrue();
+});
+
+test('the publish panel explains where a post stands', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)->get(route('admin.blog.create'))
+        ->assertSee('When should visitors see this post?')
+        ->assertSee('Not on the blog yet.');
+
+    $live = BlogPost::factory()->create(['status' => 'published', 'published_at' => now()->subDay()]);
+    $this->actingAs($admin)->get(route('admin.blog.edit', $live))
+        ->assertSee('Live on the blog')
+        ->assertSee('Move to drafts');
+
+    $scheduled = BlogPost::factory()->create(['status' => 'published', 'published_at' => now()->addDay()]);
+    $this->actingAs($admin)->get(route('admin.blog.edit', $scheduled))
+        ->assertSee('Scheduled.')
+        ->assertSee('Schedule post');
+});
+
 test('a duplicate title gets a unique slug', function () {
     BlogPost::factory()->create(['slug' => 'beach-day']);
 

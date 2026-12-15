@@ -9,6 +9,7 @@ use DOMNode;
 /**
  * Cleans the HTML that comes out of the blog editor, so only the
  * formatting the toolbar can make is saved (no scripts, styles or event handlers).
+ * The only iframes kept are YouTube videos, rebuilt from their video id.
  */
 class BlogContentSanitizer
 {
@@ -31,6 +32,11 @@ class BlogContentSanitizer
      * @var list<string>
      */
     private const DROP_WITH_CONTENT = ['script', 'style', 'iframe', 'object', 'embed', 'template', 'svg', 'math'];
+
+    /**
+     * An embed address as the editor writes it, e.g. https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?start=30.
+     */
+    private const YOUTUBE_EMBED = '#^https://www\.youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{11})(?:\?(.*))?$#';
 
     public function clean(string $html): string
     {
@@ -78,6 +84,18 @@ class BlogContentSanitizer
 
             $tag = strtolower($child->tagName);
 
+            if ($tag === 'iframe' || ($tag === 'div' && $child->hasAttribute('data-youtube-video'))) {
+                $video = $this->youtubeEmbed($child);
+
+                if ($video === null) {
+                    $node->removeChild($child);
+                } else {
+                    $node->replaceChild($video, $child);
+                }
+
+                continue;
+            }
+
             if (in_array($tag, self::DROP_WITH_CONTENT, true)) {
                 $node->removeChild($child);
 
@@ -102,6 +120,38 @@ class BlogContentSanitizer
                 $node->removeChild($child);
             }
         }
+    }
+
+    /**
+     * Builds a fresh, attribute-safe YouTube embed from the element's iframe, or null when it is not YouTube.
+     * The wrapper div is what the Tiptap editor looks for when the post is opened again.
+     */
+    private function youtubeEmbed(DOMElement $element): ?DOMElement
+    {
+        $iframe = $element->tagName === 'iframe' ? $element : $element->getElementsByTagName('iframe')->item(0);
+
+        if (! $iframe instanceof DOMElement || ! preg_match(self::YOUTUBE_EMBED, trim($iframe->getAttribute('src')), $match)) {
+            return null;
+        }
+
+        parse_str($match[2] ?? '', $query);
+        // "start=30" from embed links, "t=30" or "t=30s" from youtu.be share links.
+        $start = filter_var(rtrim((string) ($query['start'] ?? $query['t'] ?? ''), 's'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        $document = $element->ownerDocument;
+        $wrapper = $document->createElement('div');
+        $wrapper->setAttribute('data-youtube-video', '');
+
+        $video = $document->createElement('iframe');
+        $video->setAttribute('src', 'https://www.youtube-nocookie.com/embed/'.$match[1].($start ? '?start='.$start : ''));
+        $video->setAttribute('title', 'YouTube video');
+        $video->setAttribute('loading', 'lazy');
+        $video->setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        $video->setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        $video->setAttribute('allowfullscreen', '');
+        $wrapper->appendChild($video);
+
+        return $wrapper;
     }
 
     /**
