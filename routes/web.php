@@ -9,6 +9,7 @@ use App\Http\Controllers\PartnerController;
 
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\YearlyDonationReceiptController;
 use Illuminate\Support\Facades\Route;
 
 // Homepage
@@ -39,6 +40,10 @@ Route::get('/contact/message', function () {
 
 // Profile routes
 Route::middleware('auth')->group(function () {
+
+    Route::get('/profile/donations/year/{year}/receipt', YearlyDonationReceiptController::class)
+        ->whereNumber('year')
+        ->name('donations.yearly-receipt');
 
     Route::get('/me', [UserProfileController::class, 'me'])->name('users.me');
 

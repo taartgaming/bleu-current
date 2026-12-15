@@ -44,6 +44,13 @@
                             donations</h2>
                         <p class="mt-1 text-xs text-slate-500">Every contribution, from first drop to steady stream.</p>
                     </div>
+                    @if ($donatedThisYear > 0)
+                        <a href="{{ route('donations.yearly-receipt', now()->year) }}"
+                           class="inline-flex items-center gap-2 rounded-full bg-[#00C4DF] px-4 py-2 text-xs font-extrabold text-[#062333] shadow-sm transition hover:bg-[#00b2cc]">
+                            <span>Download {{ now()->year }} Statement (PDF)</span>
+                            <span aria-hidden="true">&darr;</span>
+                        </a>
+                    @endif
 
                     <a href="{{ route('profile.edit') }}"
                        class="inline-flex items-center gap-2 rounded-full border border-[#062333] px-4 py-2 text-xs font-bold text-[#062333] transition hover:bg-[#062333] hover:text-white">
@@ -51,6 +58,7 @@
                         Back to profile
                     </a>
                 </div>
+
 
                 <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                     <table class="w-full border-collapse text-left">

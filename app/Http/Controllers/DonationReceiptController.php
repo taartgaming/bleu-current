@@ -13,8 +13,15 @@ class DonationReceiptController extends Controller
     {
         Gate::authorize('view', $donation);
 
+        $deductionRate = 0.37;
+        $estimatedTaxRelief = $donation->amount * $deductionRate;
+        $netContributionCost = $donation->amount - $estimatedTaxRelief;
+
         $pdf = Pdf::loadView('pdf.donation-receipt', [
             'donation' => $donation,
+            'charityRsin' => '8642.19.705 (Demo ANBI)',
+            'deductionRate' => $deductionRate * 100, 'estimatedTaxRelief' => $estimatedTaxRelief,
+            'netContributionCost' => $netContributionCost,
         ]);
 
         return $pdf->download("donation-receipt-{$donation->id}.pdf");
