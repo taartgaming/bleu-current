@@ -17,7 +17,7 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
-    // users.role_id defaults to 3 and has a foreign key to roles.
+    // users.role_id defaults to 2 (supporter) and has a foreign key to roles.
     ->beforeEach(fn () => $this->seed(RoleSeeder::class))
     ->in('Feature');
 

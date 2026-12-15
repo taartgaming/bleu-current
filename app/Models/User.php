@@ -28,6 +28,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role_id' => 'integer',
         ];
     }
 
@@ -50,55 +51,74 @@ class User extends Authenticatable
     }
 
     // $userId is the user we are updating, so they don't clash with their own slug.
-    public static function makeSlug($name, $userId) {
+    public static function makeSlug($name, $userId)
+    {
         $slug = Str::slug($name);
         $number = 2;
 
         while (User::where('slug', $slug)->where('id', '!=', $userId)->exists()) {
-            $slug = Str::slug($name) . '-' . $number;
+            $slug = Str::slug($name).'-'.$number;
             $number++;
         }
 
         return $slug;
     }
 
-    // Use the slug in the URL instead of the id: /users/elliot-anderson 
-    public function getRouteKeyName() {
+    // Use the slug in the URL instead of the id: /users/elliot-anderson
+    public function getRouteKeyName()
+    {
         return 'slug';
     }
 
     // Link to the profile picture. No picture? Show the default one.
-    public function avatarUrl() {
+    public function avatarUrl()
+    {
         if ($this->avatar) {
-            return asset('storage/' . $this->avatar);
+            return asset('storage/'.$this->avatar);
         }
 
         return asset('images/default.png');
     }
 
-    public function role() {
+    public function role()
+    {
         return $this->belongsTo(Role::class);
     }
 
-    public function business() {
+    public function isAdmin(): bool
+    {
+        return $this->role_id === Role::ADMIN;
+    }
+
+    public function blogPosts()
+    {
+        return $this->hasMany(BlogPost::class);
+    }
+
+    public function business()
+    {
         return $this->belongsTo(Business::class);
     }
 
-    public function donations() {
+    public function donations()
+    {
         return $this->hasMany(Donation::class);
     }
 
-    public function subscriptions() {
+    public function subscriptions()
+    {
         return $this->hasMany(Subscription::class);
     }
 
     // Pivot table: badge_user.
-    public function badges() {
+    public function badges()
+    {
         return $this->belongsToMany(Badge::class)->withPivot('earned_at');
     }
 
     // Pivot table: challenge_user.
-    public function challenges() {
+    public function challenges()
+    {
         return $this->belongsToMany(Challenge::class)->withPivot('progress', 'completed_at', 'donation_id');
     }
 }

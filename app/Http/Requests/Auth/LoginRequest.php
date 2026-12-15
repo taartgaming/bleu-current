@@ -4,7 +4,6 @@ namespace App\Http\Requests\Auth;
 
 use App\Services\TurnstileService;
 use Illuminate\Auth\Events\Lockout;
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
@@ -21,7 +20,8 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            // Email address or username (e.g. the seeded "admin" account).
+            'email' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
 
             'cf-turnstile-response' => [
@@ -44,8 +44,11 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
+        $login = $this->string('email')->trim()->value();
+        $field = str_contains($login, '@') ? 'email' : 'name';
+
         if (! Auth::attempt(
-            $this->only('email', 'password'),
+            [$field => $login, 'password' => $this->input('password')],
             $this->boolean('remember')
         )) {
             RateLimiter::hit($this->throttleKey());
@@ -79,7 +82,7 @@ class LoginRequest extends FormRequest
     public function throttleKey(): string
     {
         return Str::transliterate(
-            Str::lower($this->string('email')) . '|' . $this->ip()
+            Str::lower($this->string('email')).'|'.$this->ip()
         );
     }
 }

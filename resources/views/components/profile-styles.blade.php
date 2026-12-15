@@ -117,6 +117,7 @@
 
   /* ============ STATS ============ */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stats--3 { grid-template-columns: repeat(3, 1fr); }
   .stat { border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
   .stat__label {
     font-size: 11px;

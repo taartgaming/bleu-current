@@ -44,7 +44,7 @@
         </section>
 
         <!-- ============ STATS ============ -->
-        <section class="stats">
+        <section class="stats stats--3">
             <div class="stat stat--highlight">
                 <p class="stat__label">Total donated</p>
                 <p class="stat__value sk">€ {{ number_format($totalDonated, 2, ',', '.') }}</p>
@@ -62,15 +62,6 @@
             <div class="stat">
                 <p class="stat__label">Badges</p>
                 <p class="stat__value sk">{{ $badges->count() }}</p>
-            </div>
-
-            <div class="stat">
-                <p class="stat__label">Leaderboard</p>
-                @if ($rank)
-                    <p class="stat__value sk">#{{ $rank }}</p>
-                @else
-                    <p class="stat__value sk">–</p>
-                @endif
             </div>
         </section>
 
