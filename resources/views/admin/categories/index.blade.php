@@ -186,14 +186,6 @@
                     {{ $isNew ? 'Create category' : 'Save category' }}
                 </button>
             </section>
-
-            <aside class="rounded-[14px] bg-ocean-mist p-4">
-                <p class="flex items-center gap-2 text-sm font-bold text-ocean-deep">
-                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-ocean-bright text-[13px] text-white">i</span>
-                    Good to know
-                </p>
-                <p class="mt-2 text-[13px] leading-5 text-copy">A category with posts cannot be deleted. Move its posts to another category first.</p>
-            </aside>
         </form>
     </div>
 </x-admin-layout>
