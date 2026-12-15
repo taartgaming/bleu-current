@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donation;
+use App\Models\Subscription;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -20,8 +21,8 @@ class DonationHistoryController extends Controller
 
         $donationsCount = $donations->count();
 
-        $activeMonthlyCount = $donations
-            ->where('frequency', 'monthly')
+        $activeMonthlyCount = Subscription::where('user_id', $request->user()->id)
+            ->whereNull('canceled_at') // or whatever column marks active subscriptions in your table
             ->count();
 
         return view('donations.history', compact(

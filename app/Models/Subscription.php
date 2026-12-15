@@ -14,6 +14,7 @@ class Subscription extends Model
 
     protected $fillable = ['user_id', 'business_id', 'amount', 'billing_cycle', 'status', 'started_at'];
 
+
     protected function casts(): array
     {
         return [
@@ -52,13 +53,13 @@ class Subscription extends Model
     // "monthly", "weekly", ... for the view.
     public function cycleLabel(): string
     {
-        return $this->billing_cycle == 'day' ? 'daily' : $this->billing_cycle.'ly';
+        return $this->billing_cycle == 'day' ? 'daily' : $this->billing_cycle . 'ly';
     }
 
     // The next payment date, counted from the start date. Only active subscriptions get paid.
     public function nextPaymentDate(): ?CarbonInterface
     {
-        if (! $this->isActive()) {
+        if (!$this->isActive()) {
             return null;
         }
 
