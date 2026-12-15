@@ -44,6 +44,10 @@ return [
         'model' => env('OLLAMA_MODEL', 'qwen3:8b'),
     ],
 
+    'chat' => [
+        'driver' => env('CHAT_DRIVER', 'ollama'),
+    ],
+
     'gemini' => [
         'key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-4-hydrogen'),

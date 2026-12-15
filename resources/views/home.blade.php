@@ -2,7 +2,6 @@
 
     <main class="font-['proxima-nova',sans-serif] max-w-[1280px] mx-auto px-6">
 
-        <!-- Hero Section -->
         <div
             class="relative min-h-[460px] rounded-[8px] bg-cover bg-center flex flex-col justify-center px-12 md:px-16 py-12 my-6"
             style="background-image: linear-gradient(90deg, rgba(4, 30, 52, 0.65) 0%, rgba(4, 30, 52, 0.2) 55%, rgba(4, 30, 52, 0) 100%), url('{{ asset('images/home-turtle.png') }}');">
@@ -25,7 +24,6 @@
             </div>
         </div>
 
-        <!-- Stats Bar -->
         <div class="flex flex-col md:flex-row items-center justify-between py-8 px-4 my-6 max-w-[1050px] mx-auto">
             <div class="text-center flex-1 py-4">
                 <p class="text-[#2ED2E8] text-3xl md:text-[2.2rem] font-bold">Oct 2026</p>
@@ -43,7 +41,6 @@
             </div>
         </div>
 
-        <!-- Who are we? -->
         <div class="flex flex-col md:flex-row items-center gap-10 lg:gap-16 max-w-[1100px] my-14 mx-auto">
             <div class="flex-1 bg-white p-8 rounded-[16px] shadow-[0_8px_30px_rgba(0,27,58,0.06)]">
                 <h2 class="text-[#001B3A] text-3xl md:text-[2.35rem] font-bold mb-4">Who are we?</h2>
@@ -64,7 +61,6 @@
             </div>
         </div>
 
-        <!-- What do we do? -->
         <div class="flex flex-col-reverse md:flex-row items-center gap-10 lg:gap-16 max-w-[1100px] my-14 mx-auto">
             <div class="flex-1">
                 <img
@@ -84,7 +80,6 @@
                     healthier ocean for future generations
                 </p>
 
-                <!-- 4 Pillar Icons matching the design -->
                 <div class="grid grid-cols-4 gap-3 pt-6 mt-6 border-t border-[#2ED2E8]/40 text-center">
                     <div class="flex flex-col items-center">
                         <svg class="w-7 h-7 text-[#001B3A] mb-1.5" fill="none" stroke="currentColor" stroke-width="1.7"
@@ -122,7 +117,6 @@
             </div>
         </div>
 
-        <!-- Bottom CTA, Partnerships & Cards Container -->
         <div class="bg-[#CCF3FF] border-4 border-[#1EA8E7] rounded-[16px] py-14 px-6 md:px-12 my-12 text-center">
             <p class="text-[#001B3A] text-xl md:text-[1.65rem] font-bold max-w-[760px] mx-auto mb-6 leading-[1.35]">
                 Every donation brings us one step closer to cleaner oceans and a plastic-free future. Together, we can
@@ -132,21 +126,46 @@
                class="inline-block bg-[#22D3EE] hover:bg-[#06B6D4] text-[#001B3A] font-bold text-sm py-3 px-8 rounded-full shadow-sm transition mb-10">
                 Donate now &rarr;
             </a>
+            <div
+                class="bg-[#001B3A] max-w-[540px] mx-auto mb-12 py-6 px-8 rounded-[16px] border border-[#00E5FF]/25 shadow-md font-sans">
+                <p class="text-white text-base font-bold text-center mb-5">Our first partnerships</p>
 
-            <!-- Partnerships Box -->
-            <div class="bg-[#08243E] max-w-[540px] mx-auto mb-12 py-6 px-8 rounded-[16px] shadow-md">
-                <p class="text-white text-base font-bold mb-5">Our partnerships</p>
-                <div class="grid grid-cols-3 gap-4 justify-items-center">
-                    <img src="" alt="" class="w-[105px] h-[44px] object-contain bg-[#113354] py-2 px-4 rounded-[8px]">
-                    <img src="" alt="" class="w-[105px] h-[44px] object-contain bg-[#113354] py-2 px-4 rounded-[8px]">
-                    <img src="" alt="" class="w-[105px] h-[44px] object-contain bg-[#113354] py-2 px-4 rounded-[8px]">
-                    <img src="" alt="" class="w-[105px] h-[44px] object-contain bg-[#113354] py-2 px-4 rounded-[8px]">
-                    <img src="" alt="" class="w-[105px] h-[44px] object-contain bg-[#113354] py-2 px-4 rounded-[8px]">
-                    <img src="" alt="" class="w-[105px] h-[44px] object-contain bg-[#113354] py-2 px-4 rounded-[8px]">
+                <div class="grid grid-flow-col grid-rows-3 grid-cols-2 gap-3.5 justify-items-center">
+                    <div
+                        class="w-full max-w-[160px] h-[44px] flex items-center justify-center bg-[#113354] text-[#CCF3FF] text-sm font-semibold px-4 py-2 rounded-[8px] border border-[#00E5FF]/20 whitespace-nowrap transition hover:border-[#00E5FF] hover:text-white">
+                        ING
+                    </div>
+                    <div
+                        class="w-full max-w-[160px] h-[44px] flex items-center justify-center bg-[#113354] text-[#CCF3FF] text-sm font-semibold px-4 py-2 rounded-[8px] border border-[#00E5FF]/20 whitespace-nowrap transition hover:border-[#00E5FF] hover:text-white">
+                        Sate
+                    </div>
+                    <div
+                        class="w-full max-w-[160px] h-[44px] flex items-center justify-center bg-[#113354] text-[#CCF3FF] text-sm font-semibold px-4 py-2 rounded-[8px] border border-[#00E5FF]/20 whitespace-nowrap transition hover:border-[#00E5FF] hover:text-white">
+                        Nexoratech
+                    </div>
+                    <div
+                        class="w-full max-w-[160px] h-[44px] flex items-center justify-center bg-[#113354] text-[#CCF3FF] text-sm font-semibold px-4 py-2 rounded-[8px] border border-[#00E5FF]/20 whitespace-nowrap transition hover:border-[#00E5FF] hover:text-white">
+                        MVC
+                    </div>
+                    <div
+                        class="w-full max-w-[160px] h-[44px] flex items-center justify-center bg-[#113354] text-[#CCF3FF] text-sm font-semibold px-4 py-2 rounded-[8px] border border-[#00E5FF]/20 whitespace-nowrap transition hover:border-[#00E5FF] hover:text-white">
+                        Medicana
+                    </div>
+                    <div
+                        class="w-full max-w-[160px] h-[44px] flex items-center justify-center bg-[#113354] text-[#CCF3FF] text-sm font-semibold px-4 py-2 rounded-[8px] border border-[#00E5FF]/20 whitespace-nowrap transition hover:border-[#00E5FF] hover:text-white">
+                        Beko
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <a href="{{ route('partner.index')}}"
+                       class="group inline-flex items-center gap-1.5 text-[#00E5FF] hover:text-[#CCF3FF] text-sm font-semibold transition">
+                        <span>see more partners</span>
+                        <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                    </a>
                 </div>
             </div>
 
-            <!-- Get Involved Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1050px] mx-auto">
                 <div class="bg-white rounded-[16px] p-7 text-left flex flex-col justify-between shadow-sm">
                     <div>
