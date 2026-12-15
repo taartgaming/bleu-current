@@ -5,11 +5,11 @@
         <x-profile-styles/>
         <x-skeleton/>
     @endpush
-    <x-profile-styles/>
-    <x-skeleton/>
+
 
     <main class="container" aria-busy="true">
-
+        <x-profile-styles/>
+        <x-skeleton/>
         <!-- ============ PROFILE HEADER ============ -->
         <section class="profile">
             <span class="sk-wrap sk sk--circle"><img loading="lazy" src="{{ $user->avatarUrl() }}"
