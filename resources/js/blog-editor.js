@@ -143,19 +143,19 @@ export default (initial) => ({
             }
 
             const { url } = await response.json();
-            const caption = window.prompt('Caption (optional)') ?? '';
+            // const caption = window.prompt('Caption (optional)') ?? '';
 
             const figure = document.createElement('figure');
             const image = document.createElement('img');
             image.src = url;
-            image.alt = caption;
+            // image.alt = caption;
             figure.appendChild(image);
 
-            if (caption.trim() !== '') {
-                const figcaption = document.createElement('figcaption');
-                figcaption.textContent = caption.trim();
-                figure.appendChild(figcaption);
-            }
+            // if (caption.trim() !== '') {
+            //     const figcaption = document.createElement('figcaption');
+            //     figcaption.textContent = caption.trim();
+            //     figure.appendChild(figcaption);
+            // }
 
             if (range) {
                 const block = range.startContainer.nodeType === Node.ELEMENT_NODE

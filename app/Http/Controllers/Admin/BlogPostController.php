@@ -100,7 +100,8 @@ class BlogPostController extends Controller
 
         $path = $this->images->store($request->file('image'), 'blog/content', 1600);
 
-        return response()->json(['url' => Storage::disk('public')->url($path)]);
+        // Root-relative (/storage/...) so the image works on any host, whatever APP_URL says.
+        return response()->json(['url' => '/storage/'.$path]);
     }
 
     /**

@@ -120,12 +120,29 @@ class BlogContentSanitizer
 
             if (in_array($name, ['href', 'src'], true) && ! $this->isSafeUrl($attribute->nodeValue ?? '')) {
                 $element->removeAttribute($attribute->nodeName);
+
+                continue;
+            }
+
+            if ($name === 'src') {
+                $element->setAttribute('src', $this->relativeStorageUrl($attribute->nodeValue ?? ''));
             }
         }
 
         if ($element->tagName === 'a' && $element->hasAttribute('href')) {
             $element->setAttribute('rel', 'noopener');
         }
+    }
+
+    // Older uploads saved the full APP_URL (e.g. http://localhost:8000/storage/...), which breaks
+    // when the site runs on another host or port. Turn those into /storage/... again.
+    private function relativeStorageUrl(string $url): string
+    {
+        $prefix = rtrim((string) config('filesystems.disks.public.url'), '/').'/';
+
+        return $prefix !== '/' && str_starts_with($url, $prefix)
+            ? '/storage/'.substr($url, strlen($prefix))
+            : $url;
     }
 
     // Only http(s), mailto and site-relative links; blocks javascript: and data: URLs.

@@ -3,6 +3,9 @@
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\User;
+use App\Services\BlogContentSanitizer;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 test('the blog overview lists published posts only', function () {
     $published = BlogPost::factory()->create(['title' => 'Published story']);
@@ -88,4 +91,28 @@ test('a post has share buttons for WhatsApp, Facebook, X, email and Bluesky', fu
         ->assertSee('https://x.com/intent/post?text=Clean%20beaches&amp;url='.$url, false)
         ->assertSee('mailto:?subject=Clean%20beaches', false)
         ->assertSee('https://bsky.app/intent/compose?text=Clean%20beaches%20'.$url, false);
+});
+
+test('an image uploaded in the editor gets a URL that works on any host', function () {
+    Storage::fake('public');
+
+    $response = $this->actingAs(User::factory()->admin()->create())
+        ->post(route('admin.blog.images.store'), [
+            'image' => UploadedFile::fake()->image('photo.jpg', 800, 450),
+        ], ['Accept' => 'application/json'])
+        ->assertOk();
+
+    $url = $response->json('url');
+
+    expect($url)->toStartWith('/storage/blog/content/');
+    Storage::disk('public')->assertExists(substr($url, strlen('/storage/')));
+});
+
+test('image URLs saved with the full APP_URL are made relative again', function () {
+    $prefix = rtrim(config('filesystems.disks.public.url'), '/');
+
+    $html = app(BlogContentSanitizer::class)
+        ->clean('<figure><img src="'.$prefix.'/blog/content/a.png" alt=""></figure>');
+
+    expect($html)->toBe('<figure><img src="/storage/blog/content/a.png" alt=""></figure>');
 });
