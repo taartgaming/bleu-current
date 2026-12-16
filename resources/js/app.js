@@ -2,10 +2,12 @@ import Alpine from 'alpinejs';
 import blogPostForm from './blog-editor';
 import dialogs from './dialog';
 import { shrinkInputImage } from './shrink-image';
+import timeAgo from './time-ago';
 
 window.Alpine = Alpine;
 
 Alpine.plugin(dialogs);
+Alpine.plugin(timeAgo);
 Alpine.magic('shrinkInputImage', () => shrinkInputImage);
 Alpine.data('blogPostForm', blogPostForm);
 

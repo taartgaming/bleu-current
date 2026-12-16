@@ -87,7 +87,11 @@
                                         </form>
                                     @endif
                                 </td>
-                                <td class="hidden px-6 py-4 text-copy md:table-cell">{{ $item->created_at?->format('j M Y') }}</td>
+                                <td class="hidden whitespace-nowrap px-6 py-4 text-sm md:table-cell">
+                                    @if ($item->created_at)
+                                        <x-time-ago :time="$item->created_at" />
+                                    @endif
+                                </td>
                                 <td class="px-6 py-4 text-right">
                                     <div class="flex items-center justify-end gap-4">
                                         <a href="{{ route('users.show', $item) }}" target="_blank" class="text-copy hover:text-copy-strong">View</a>
@@ -215,7 +219,11 @@
                     <h2 class="text-[15px] font-bold text-copy-strong">Profile</h2>
                     <dl class="mt-3 grid grid-cols-2 gap-y-2 text-[13px]">
                         <dt class="text-muted">Joined</dt>
-                        <dd class="text-right text-copy-strong">{{ $user->created_at?->format('j M Y') }}</dd>
+                        <dd>
+                            @if ($user->created_at)
+                                <x-time-ago :time="$user->created_at" align="right" />
+                            @endif
+                        </dd>
                         <dt class="text-muted">Last updated</dt>
                         <dd class="text-right text-copy-strong">{{ $user->updated_at?->diffForHumans() }}</dd>
                         <dt class="text-muted">Badges</dt>
