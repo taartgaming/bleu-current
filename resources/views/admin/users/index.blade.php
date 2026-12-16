@@ -73,10 +73,10 @@
                                     </div>
                                 </td>
                                 <td class="px-6 py-4">
-                                    @if ($item->is(auth()->user()))
-                                        {{-- Your own role can't be changed here, so you can't lock yourself out. --}}
+                                    @if ($item->isAdmin())
+                                        {{-- Admin roles can't be changed, not even your own, so nobody gets locked out. --}}
                                         <span class="inline-flex rounded-full bg-ocean-deep px-2.5 py-0.5 text-xs font-bold text-white"
-                                              title="You cannot take away your own admin role">{{ ucfirst($item->role?->name ?? 'none') }}</span>
+                                              title="{{ $item->is(auth()->user()) ? 'You cannot take away your own admin role' : 'You cannot change the role of another admin' }}">{{ ucfirst($item->role?->name ?? 'none') }}</span>
                                     @else
                                         <form method="POST" action="{{ route('admin.users.role', [$item, ...$filters]) }}">
                                             @csrf
@@ -199,9 +199,14 @@
                     </label>
 
                     <label for="role_id" class="{{ $label }} mt-4">Role</label>
-                    <x-select id="role_id" name="role_id" :options="$roleOptions" :selected="old('role_id', $user->role_id)" class="mt-2" />
-                    @if ($isSelf)
-                        <p class="mt-1 text-xs text-muted">You cannot take away your own admin role.</p>
+                    @if ($user->isAdmin())
+                        <input type="hidden" name="role_id" value="{{ $user->role_id }}">
+                        <p id="role_id" class="mt-2">
+                            <span class="inline-flex rounded-full bg-ocean-deep px-2.5 py-0.5 text-xs font-bold text-white">{{ $roleOptions[$user->role_id] ?? 'Admin' }}</span>
+                        </p>
+                        <p class="mt-1 text-xs text-muted">{{ $isSelf ? 'You cannot take away your own admin role.' : 'You cannot change the role of another admin.' }}</p>
+                    @else
+                        <x-select id="role_id" name="role_id" :options="$roleOptions" :selected="old('role_id', $user->role_id)" class="mt-2" />
                     @endif
 
                     <label for="business_id" class="{{ $label }} mt-4">Business</label>

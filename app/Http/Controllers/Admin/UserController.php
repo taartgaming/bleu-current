@@ -32,9 +32,9 @@ class UserController extends Controller
 
     public function update(UserRequest $request, User $user): RedirectResponse
     {
-        // Don't let an admin lock themselves out of the admin pages.
-        if ($user->is($request->user()) && (int) $request->input('role_id') !== Role::ADMIN) {
-            return back()->withInput()->withErrors(['role_id' => 'You cannot take away your own admin role.']);
+        // Admins keep their role: nobody can demote an admin, themselves included.
+        if ($user->isAdmin() && (int) $request->input('role_id') !== Role::ADMIN) {
+            return back()->withInput()->withErrors(['role_id' => $this->adminRoleError($request, $user)]);
         }
 
         $user->fill($request->safe()->only(['name', 'email', 'role_id', 'business_id']));
@@ -71,8 +71,8 @@ class UserController extends Controller
     {
         $roleId = (int) $request->validated('role_id');
 
-        if ($user->is($request->user()) && $roleId !== Role::ADMIN) {
-            return back()->withErrors(['role_id' => 'You cannot take away your own admin role.']);
+        if ($user->isAdmin() && $roleId !== Role::ADMIN) {
+            return back()->withErrors(['role_id' => $this->adminRoleError($request, $user)]);
         }
 
         $user->update(['role_id' => $roleId]);
@@ -95,6 +95,13 @@ class UserController extends Controller
 
         return redirect()->route('admin.users.index', $request->only(['search', 'role']))
             ->with('status', "“{$user->name}” deleted.");
+    }
+
+    private function adminRoleError(Request $request, User $user): string
+    {
+        return $user->is($request->user())
+            ? 'You cannot take away your own admin role.'
+            : 'You cannot change the role of another admin.';
     }
 
     private function page(Request $request, ?User $user): View
