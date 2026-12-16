@@ -20,7 +20,7 @@
             </progress>
             <p class="mt-4 text-sm">
                 <strong class="font-bold text-[#01CBE1]">{{ $partners->count() }}</strong>
-                {{ Str::plural('partner company', $partners->count()) }}, {{ $percent }}% of goal reached
+                {{ Str::plural('partners company', $partners->count()) }}, {{ $percent }}% of goal reached
             </p>
         </section>
     </header>
@@ -51,7 +51,7 @@
             <h2 class="font-display text-4xl font-extrabold text-[#002E40]">Want your company here?</h2>
             <p class="mt-3 max-w-xl font-semibold leading-relaxed">Pledge any amount. Once we confirm your donation,
                 your company appears on this page at the next weekly update.</p>
-            <a href="{{ route('partner.index') }}#pledge"
+            <a href="{{ route('partner') }}#pledge"
                class="mt-8 inline-block rounded-full bg-[#01CBE1] px-8 py-4 font-display text-lg font-bold text-[#002E40] transition hover:bg-[#007C8A] hover:text-white">Become
                 a Blue Current partner →</a>
         </section>

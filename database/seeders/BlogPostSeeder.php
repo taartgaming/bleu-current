@@ -30,7 +30,7 @@ class BlogPostSeeder extends Seeder
             ['impact-report', '2026 halfway: 6.000 kg of plastic removed', 'underwater', '2026-11-15', false,
                 'Halfway through the year, this is what your donations have done.'],
             ['impact-report', 'What one business donation made possible in Zeeland', 'sunset', '2026-11-02', false,
-                'One partner, one donation, three cleanups along the Zeeland coast.'],
+                'One partners, one donation, three cleanups along the Zeeland coast.'],
             ['impact-report', 'Texel cleanup: 18 bags in just two hours', 'beach', '2026-10-20', false,
                 'A windy morning on Texel and 18 full bags of plastic.'],
             ['impact-report', 'Fewer straws on the beach than last year', 'underwater', '2026-10-08', false,
@@ -48,7 +48,7 @@ class BlogPostSeeder extends Seeder
                     'illustration' => $illustration,
                     'author_name' => 'Blue Current team',
                     'status' => BlogPost::STATUS_PUBLISHED,
-                    'published_at' => Carbon::parse($date.' 10:00'),
+                    'published_at' => Carbon::parse($date . ' 10:00'),
                     'is_featured' => $featured,
                 ],
             );

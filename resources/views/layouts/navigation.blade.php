@@ -38,11 +38,11 @@
                         {{ __('Donate') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('partner.index')" :active="request()->routeIs('partner.index')">
+                    <x-nav-link :href="route('partner')" :active="request()->routeIs('partner')">
                         {{ __('Become a Partner') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('partners.index')" :active="request()->routeIs('partners.index')">
+                    <x-nav-link :href="route('our-partners')" :active="request()->routeIs('our-partner')">
                         {{ __('Our Partners') }}
                     </x-nav-link>
 
@@ -51,11 +51,6 @@
 
             <!-- Right Navigation Actions -->
             <div class="hidden sm:flex items-center space-x-4">
-
-                <a href="{{ route('donations.index') }}"
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
-                    {{ __('Help clean the ocean') }}
-                </a>
 
                 @guest
                     <a href="{{ route('login') }}"
@@ -151,11 +146,11 @@
                     {{ __('Donate') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('partner.index')" :active="request()->routeIs('partner.index')">
+                <x-responsive-nav-link :href="route('partner')" :active="request()->routeIs('partner')">
                     {{ __('Become a Partner') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('partners.index')" :active="request()->routeIs('partners.index')">
+                <x-responsive-nav-link :href="route('our-partners')" :active="request()->routeIs('our-partner')">
                     {{ __('Our Partners') }}
                 </x-responsive-nav-link>
 

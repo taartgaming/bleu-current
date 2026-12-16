@@ -21,7 +21,7 @@ class NewPartnerRequest extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New partner request: ' . $this->partner->company,
+            subject: 'New partners request: ' . $this->partner->company,
             replyTo: [new Address($this->partner->email, $this->partner->contact_name)],
         );
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminPartnerController;
 use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryController;
 use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
@@ -80,14 +81,14 @@ Route::post('/chat', ChatbotController::class)->name('chat.send');
 
 Route::get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');
 
-Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
+Route::get('/partner', [PartnerController::class, 'index'])->name('partner');
 Route::post('/partner', [PartnerController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('partner.store');
 // Our Partners
 
 Route::get('/our-partners', [PartnerController::class, 'overview'])
-    ->name('partners.index');
+    ->name('our-partners');
 
 // Blog
 
@@ -121,6 +122,11 @@ Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')
     Route::put('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
     Route::patch('/users/{user}/role', [AdminUserController::class, 'updateRole'])->name('users.role');
     Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+
+    Route::get('/partners', [AdminPartnerController::class, 'index'])->name('partners.index');
+    Route::patch('/partners/{partner}/confirm', [AdminPartnerController::class, 'confirm'])->name('partners.confirm');
+    Route::patch('/partners/{partner}/unconfirm', [AdminPartnerController::class, 'unconfirm'])->name('partners.unconfirm');
+    Route::delete('/partners/{partner}', [AdminPartnerController::class, 'destroy'])->name('partners.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

@@ -158,7 +158,7 @@
                 </div>
 
                 <div class="mt-5">
-                    <a href="{{ route('partner.index')}}"
+                    <a href="{{ route('our-partners') }}"
                        class="group inline-flex items-center gap-1.5 text-[#00E5FF] hover:text-[#CCF3FF] text-sm font-semibold transition">
                         <span>see more partners</span>
                         <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
