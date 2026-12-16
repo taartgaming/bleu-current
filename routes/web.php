@@ -2,15 +2,15 @@
 
 use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryController;
 use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\ContactControler;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\DonationHistoryController;
 use App\Http\Controllers\DonationReceiptController;
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PartnerController;
-
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\YearlyDonationReceiptController;
@@ -66,7 +66,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
     Route::get('/profile/donations', [DonationHistoryController::class, 'index'])->name('donations.history');
     Route::get('/profile/donations/{donation}/receipt', DonationReceiptController::class)->name('donations.receipt');
-//
+    //
 
     // Manage your own subscriptions (from the profile page).
     Route::patch('/subscriptions/{subscription}', [SubscriptionController::class, 'update'])->name('subscriptions.update');
@@ -115,6 +115,12 @@ Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')
     Route::get('/categories/{category}/edit', [AdminBlogCategoryController::class, 'edit'])->name('categories.edit');
     Route::put('/categories/{category}', [AdminBlogCategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/{category}', [AdminBlogCategoryController::class, 'destroy'])->name('categories.destroy');
+
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::get('/users/{user}/edit', [AdminUserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
+    Route::patch('/users/{user}/role', [AdminUserController::class, 'updateRole'])->name('users.role');
+    Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
 });
 
 require __DIR__.'/auth.php';

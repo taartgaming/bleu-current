@@ -21,15 +21,13 @@
     $user = auth()->user();
     $initials = collect(explode(' ', $user->name))->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('');
 
-    // Only "Blog posts" and "Categories" have an admin page for now; the rest are shown as coming soon.
+    // Only "Blog posts", "Categories" and "Users" have an admin page for now; the rest are shown as coming soon.
     $navItems = [
-        ['label' => 'Dashboard', 'route' => null],
         ['label' => 'Blog posts', 'route' => 'admin.blog.index', 'active' => 'admin.blog.*'],
         ['label' => 'Categories', 'route' => 'admin.categories.index', 'active' => 'admin.categories.*'],
         ['label' => 'Challenges', 'route' => null],
         ['label' => 'Badges', 'route' => null],
-        ['label' => 'Donations', 'route' => null],
-        ['label' => 'Users', 'route' => null],
+        ['label' => 'Users', 'route' => 'admin.users.index', 'active' => 'admin.users.*'],
     ];
 @endphp
 
