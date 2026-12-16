@@ -42,7 +42,7 @@
                         {{ __('Become a Partner') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('our-partners')" :active="request()->routeIs('our-partner')">
+                    <x-nav-link :href="route('our-partners')" :active="request()->routeIs('our-partners')">
                         {{ __('Our Partners') }}
                     </x-nav-link>
 
@@ -150,7 +150,7 @@
                     {{ __('Become a Partner') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('our-partners')" :active="request()->routeIs('our-partner')">
+                <x-responsive-nav-link :href="route('our-partners')" :active="request()->routeIs('our-partners')">
                     {{ __('Our Partners') }}
                 </x-responsive-nav-link>
 

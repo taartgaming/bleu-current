@@ -7,7 +7,7 @@
         <title>Blue Current – Partners</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:700,800,900|inter:400,500,600,700" rel="stylesheet">
-        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/partners.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/partner.js'])
     </head>
     <body class="bg-white font-body text-[#4A5568] antialiased">
 

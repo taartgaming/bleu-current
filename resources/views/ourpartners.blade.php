@@ -20,7 +20,7 @@
             </progress>
             <p class="mt-4 text-sm">
                 <strong class="font-bold text-[#01CBE1]">{{ $partners->count() }}</strong>
-                {{ Str::plural('partners company', $partners->count()) }}, {{ $percent }}% of goal reached
+                {{ Str::plural('partner company', $partners->count()) }}, {{ $percent }}% of goal reached
             </p>
         </section>
     </header>
