@@ -57,7 +57,7 @@ class User extends Authenticatable
         $number = 2;
 
         while (User::where('slug', $slug)->where('id', '!=', $userId)->exists()) {
-            $slug = Str::slug($name).'-'.$number;
+            $slug = Str::slug($name) . '-' . $number;
             $number++;
         }
 
@@ -74,7 +74,7 @@ class User extends Authenticatable
     public function avatarUrl()
     {
         if ($this->avatar) {
-            return asset('storage/'.$this->avatar);
+            return asset('storage/' . $this->avatar);
         }
 
         return asset('images/default.png');
@@ -113,7 +113,7 @@ class User extends Authenticatable
     // Pivot table: badge_user.
     public function badges()
     {
-        return $this->belongsToMany(Badge::class)->withPivot('earned_at');
+        return $this->belongsToMany(Badge::class)->withPivot('earned_at')->withTimestamps();
     }
 
     // Pivot table: challenge_user.

@@ -3,16 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Badge extends Model
 {
-    // The badges table has no created_at / updated_at columns.
-    public $timestamps = false;
+    protected $fillable = [
+        'slug',
+        'name',
+        'description',
+        'badge_picture',
+        'rule_type',
+        'target_value',
+    ];
 
-    protected $fillable = ['name', 'badge_picture'];
-
-    // A badge can be earned by many users (pivot table: badge_user).
-    public function users() {
-        return $this->belongsToMany(User::class)->withPivot('earned_at');
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class)
+            ->withPivot('earned_at')
+            ->withTimestamps();
     }
 }

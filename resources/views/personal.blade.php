@@ -59,10 +59,13 @@
                 @endif
             </div>
 
-            <div class="stat">
-                <p class="stat__label">Badges</p>
+            <a href="{{ route('badges.index') }}" class="stat block no-underline transition hover:border-ocean">
+                <p class="stat__label flex items-center justify-between">
+                    <span>Badges</span>
+                    <span aria-hidden="true">&#8599;</span>
+                </p>
                 <p class="stat__value sk">{{ $badges->count() }}</p>
-            </div>
+            </a>
         </section>
 
         <!-- ============ CHALLENGES ============ -->

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Donation;
 use App\Models\Subscription;
+use App\Services\BadgeEvaluator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -34,6 +35,9 @@ class DonationController extends Controller
             'frequency' => $validated['frequency'], // remove this line if your donations table dropped 'frequency'
             'date' => now(),
         ]);
+        if (Auth::check()) {
+            app(BadgeEvaluator::class)->evaluate(Auth::user());
+        }
 
         // 2. If recurring, also create the active subscription
         if ($validated['frequency'] !== 'one-time') {
