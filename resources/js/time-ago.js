@@ -1,37 +1,21 @@
 // Live "time ago" labels: "a second ago", "5 minutes ago", "2 weeks ago", "a year ago".
-// One shared clock ticks every second, so a page with many labels still runs a single timer.
-// Keep the wording in sync with resources/views/components/time-ago.blade.php (first paint).
-
-const SECOND = 1000;
-const MINUTE = 60 * SECOND;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-const WEEK = 7 * DAY;
-const MONTH = 30 * DAY;
-const YEAR = 365 * DAY;
+// One shared clock ticks every second, so many labels still run a single timer.
 
 const UNITS = [
-    [YEAR, 'year', 'a'],
-    [MONTH, 'month', 'a'],
-    [WEEK, 'week', 'a'],
-    [DAY, 'day', 'a'],
-    [HOUR, 'hour', 'an'],
-    [MINUTE, 'minute', 'a'],
-    [SECOND, 'second', 'a'],
+    [365 * 86400, 'year', 'a'],
+    [30 * 86400, 'month', 'a'],
+    [7 * 86400, 'week', 'a'],
+    [86400, 'day', 'a'],
+    [3600, 'hour', 'an'],
+    [60, 'minute', 'a'],
+    [1, 'second', 'a'],
 ];
 
-export function timeAgoLabel(date, now = Date.now()) {
-    const elapsed = Math.max(0, now - date.getTime());
-
-    if (elapsed < SECOND) {
-        return 'just now';
-    }
-
+function timeAgoLabel(seconds) {
     for (const [size, unit, article] of UNITS) {
-        const count = Math.floor(elapsed / size);
-        if (count >= 1) {
-            return count === 1 ? `${article} ${unit} ago` : `${count} ${unit}s ago`;
-        }
+        const count = Math.floor(seconds / size);
+        if (count === 1) return `${article} ${unit} ago`;
+        if (count > 1) return `${count} ${unit}s ago`;
     }
 
     return 'just now';
@@ -39,35 +23,32 @@ export function timeAgoLabel(date, now = Date.now()) {
 
 export default function timeAgo(Alpine) {
     const clock = Alpine.reactive({ now: Date.now() });
-    setInterval(() => (clock.now = Date.now()), SECOND);
+    setInterval(() => (clock.now = Date.now()), 1000);
 
     Alpine.data('timeAgo', (iso) => ({
-        date: new Date(iso),
-        label: '',
+        joined: Date.parse(iso),
 
-        init() {
-            this.label = timeAgoLabel(this.date, clock.now);
-
-            Alpine.effect(() => {
-                const next = timeAgoLabel(this.date, clock.now);
-                if (next === this.label) {
-                    return;
-                }
-
-                this.label = next;
-
-                // Replay the soft fade so each change glides in instead of snapping.
-                const el = this.$refs.label;
-                if (el) {
-                    el.classList.remove('time-ago-tick');
-                    void el.offsetWidth;
-                    el.classList.add('time-ago-tick');
-                }
-            });
+        get seconds() {
+            return Math.max(0, (clock.now - this.joined) / 1000);
         },
 
         get isNew() {
-            return clock.now - this.date.getTime() < DAY;
+            return this.seconds < 86400;
+        },
+
+        init() {
+            const el = this.$refs.label;
+
+            // Swap the text only when it changes, replaying the soft fade-in (see app.css).
+            Alpine.effect(() => {
+                const label = timeAgoLabel(this.seconds);
+                if (label === el.textContent) return;
+
+                el.textContent = label;
+                el.classList.remove('time-ago-tick');
+                void el.offsetWidth;
+                el.classList.add('time-ago-tick');
+            });
         },
     }));
 }
