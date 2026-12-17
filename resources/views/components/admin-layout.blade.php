@@ -1,7 +1,7 @@
 @props(['title' => 'Admin'])
 
 {{-- Admin shell: sidebar + top bar (Figma: admin-new-post). Put top-bar content in the "actions" and "breadcrumb" slots. --}}
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -21,7 +21,7 @@
     $user = auth()->user();
     $initials = collect(explode(' ', $user->name))->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('');
 
-    // Only "Blog posts", "Categories" and "Users" have an admin page for now; the rest are shown as coming soon.
+    // Only "Blog posts", "Categories", "Users" and "Partners" have an admin page for now; the rest are shown as coming soon.
     // Icons are Heroicons (outline, 24x24) path data, drawn with currentColor.
     $navItems = [
         [
@@ -44,12 +44,17 @@
             'label' => 'Users', 'route' => 'admin.users.index', 'active' => 'admin.users.*',
             'icon' => 'M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z',
         ],
+        [
+            'label' => 'Partners', 'route' => 'admin.partners.index', 'active' => 'admin.partners.*',
+            'icon' => 'M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21',
+        ],
     ];
 @endphp
 
 <div class="flex min-h-screen">
     {{-- Sidebar --}}
-    <aside class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-hairline-soft bg-white px-4 lg:flex">
+    <aside
+        class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-hairline-soft bg-white px-4 lg:flex">
         <a href="{{ route('Home') }}" class="mt-6 flex items-center px-3">
             <img src="{{ asset('images/blue-current-logo.png') }}" alt="Blue Current" class="h-10 w-auto">
         </a>
@@ -64,14 +69,18 @@
                     <a href="{{ route($item['route']) }}"
                        class="flex h-[38px] items-center gap-3 rounded-[10px] px-3 text-sm transition {{ $isActive ? 'bg-ocean-mist font-bold text-ocean' : 'text-copy hover:bg-canvas' }}"
                        @if ($isActive) aria-current="page" @endif>
-                        <svg class="h-[18px] w-[18px] shrink-0 {{ $isActive ? 'text-ocean' : 'text-muted' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <svg class="h-[18px] w-[18px] shrink-0 {{ $isActive ? 'text-ocean' : 'text-muted' }}"
+                             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"
+                             aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}"/>
                         </svg>
                         {{ $item['label'] }}
                     </a>
                 @else
-                    <span class="flex h-[38px] cursor-default items-center gap-3 rounded-[10px] px-3 text-sm text-copy" title="Coming soon">
-                        <svg class="h-[18px] w-[18px] shrink-0 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <span class="flex h-[38px] cursor-default items-center gap-3 rounded-[10px] px-3 text-sm text-copy"
+                          title="Coming soon">
+                        <svg class="h-[18px] w-[18px] shrink-0 text-muted" fill="none" viewBox="0 0 24 24"
+                             stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}"/>
                         </svg>
                         {{ $item['label'] }}
@@ -81,7 +90,8 @@
         </nav>
 
         <div class="mt-auto mb-6 flex items-center gap-2.5 px-3">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ocean-deep text-[11px] font-bold uppercase text-white">
+            <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-ocean-deep text-[11px] font-bold uppercase text-white">
                 {{ $initials }}
             </span>
             <div class="min-w-0 flex-1">
@@ -97,7 +107,8 @@
 
     <div class="flex min-w-0 flex-1 flex-col">
         {{-- Top bar --}}
-        <div class="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-4 border-b border-hairline-soft bg-white px-6 lg:px-10">
+        <div
+            class="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-4 border-b border-hairline-soft bg-white px-6 lg:px-10">
             <div class="text-sm text-muted">
                 {{ $breadcrumb ?? '' }}
             </div>
@@ -108,7 +119,8 @@
 
         <main class="flex-1 px-6 pb-10 pt-6 lg:px-10">
             @if (session('status'))
-                <div class="mb-4 rounded-[10px] bg-ocean-mist px-4 py-3 text-sm font-bold text-ocean-deep" role="status">
+                <div class="mb-4 rounded-[10px] bg-ocean-mist px-4 py-3 text-sm font-bold text-ocean-deep"
+                     role="status">
                     {{ session('status') }}
                 </div>
             @endif

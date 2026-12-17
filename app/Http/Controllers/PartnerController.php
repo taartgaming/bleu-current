@@ -58,7 +58,7 @@ class PartnerController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return redirect()->to(route('partner.index') . '#pledge')
+            return redirect()->to(route('partner') . '#pledge')
                 ->withErrors($validator)
                 ->withInput();
         }
@@ -75,7 +75,7 @@ class PartnerController extends Controller
             Log::error('Partner request mail failed', ['partner_id' => $partner->id, 'error' => $e->getMessage()]);
         }
 
-        return redirect()->to(route('partner.index') . '#pledge')
+        return redirect()->to(route('partner') . '#pledge')
             ->with('status', 'Thanks for reaching out! We\'ll be in touch soon for a friendly chat.');
     }
 

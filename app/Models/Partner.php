@@ -31,4 +31,10 @@ class Partner extends Model
     {
         $query->whereNotNull('confirmed_at');
     }
+
+    // Requests the team hasn't accepted yet.
+    public function scopePending(Builder $query): void
+    {
+        $query->whereNull('confirmed_at');
+    }
 }
