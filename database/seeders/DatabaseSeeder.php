@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             BlogCategorySeeder::class,
             BlogPostSeeder::class,
+            BadgeSeeder::class,
         ]);
 
         // User::factory(10)->create();
